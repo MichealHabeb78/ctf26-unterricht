@@ -29,37 +29,37 @@
 
 ---
 
-![Important Info 2](images/ctf-info2.png)
+![Important Info 2](images/ctf-info2-stundenplan-de.png)
 
 <br>
 
-![Important Info 3](images/ctf-info3.png)
+![Important Info 3](images/ctf-info3-time-schedule-en.png)
 
-![Important Info 4](images/ctf-info4.png)
-
-<br>
-
-![Important Info 5](images/ctf-info5.png)
+![Important Info 4](images/ctf-info4-tagestruktur-de.png)
 
 <br>
 
-![Important Info 6](images/ctf-info6.png)
+![Important Info 5](images/ctf-info5-daily-structure-en.png)
 
 <br>
 
-![Important Info 7](images/ctf-info7.png)
+![Important Info 6](images/ctf-info6-anwesenheit-de.png)
 
 <br>
 
-![Important Info 8](images/ctf-info8.png)
+![Important Info 7](images/ctf-info7-attendance-en.png)
 
 <br>
 
-![Important Info 9](images/ctf-info9.png)
+![Important Info 8](images/ctf-info8-umgang-im-kurs-de.png)
 
 <br>
 
-![Important Info 10](images/ctf-info10.png)
+![Important Info 9](images/ctf-info9-maximising-the-day-en.png)
+
+<br>
+
+![Important Info 10](images/ctf-info10-bonus-laptop.png)
 
 <br>
 
