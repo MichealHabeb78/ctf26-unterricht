@@ -495,7 +495,7 @@ Beispiele:
 
 ```css
 p {
-  color: #333333;
+  color: #983030;
 }
 
 h1 {
@@ -522,7 +522,7 @@ Beispiel:
 
 ```css
 p {
-  color: rgb(255, 0, 0);
+  color: #660f39;
 }
 ```
 
@@ -697,8 +697,8 @@ h1 {
 Typische Werte sind:
 
 - `normal`
-- `bold`
 - `400` entspricht oft normal
+- `bold`
 - `700` entspricht oft fett
 
 Diese Zahlenwerte wirken zunächst technisch, sind aber sehr praktisch. Viele Schriftarten bieten mehrere Gewichtsstufen, und CSS kann diese gezielt ansprechen.

@@ -1,0 +1,1223 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSS-Grundlagen & Syntax - Interaktive Infografik</title>
+    <style>
+      /* Global Reset & Theme Variables */
+      :root {
+        --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        --card-bg: #1e293b;
+        --card-bg-light: #334155;
+        --primary-accent: #38bdf8; /* CSS Blue */
+        --secondary-accent: #f43f5e; /* Property Pink */
+        --tertiary-accent: #34d399; /* Value Green */
+        --text-main: #f8fafc;
+        --text-muted: #94a3b8;
+        --border-color: #475569;
+        --glow-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+        --font-family:
+          "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica,
+          Arial, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background: var(--bg-gradient);
+        color: var(--text-main);
+        font-family: var(--font-family);
+        line-height: 1.6;
+        padding: 2rem 1rem;
+        min-height: 100vh;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      /* Header styling */
+      header {
+        text-align: center;
+        margin-bottom: 3rem;
+        position: relative;
+      }
+
+      header h1 {
+        font-size: 2.8rem;
+        font-weight: 800;
+        background: linear-gradient(
+          to right,
+          var(--primary-accent),
+          var(--tertiary-accent)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 0.5rem;
+        letter-spacing: -0.025em;
+      }
+
+      header p {
+        color: var(--text-muted);
+        font-size: 1.2rem;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .subtitle-badge {
+        display: inline-block;
+        background: rgba(56, 189, 248, 0.1);
+        color: var(--primary-accent);
+        padding: 0.25rem 1rem;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+        border: 1px solid rgba(56, 189, 248, 0.2);
+      }
+
+      /* Grid Layout */
+      .infographic-grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 1.5rem;
+      }
+
+      .card {
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 16px;
+        padding: 1.8rem;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .card:hover {
+        transform: translateY(-4px);
+        border-color: var(--primary-accent);
+        box-shadow: var(--glow-shadow);
+      }
+
+      .card h2 {
+        font-size: 1.4rem;
+        margin-bottom: 1.2rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        border-bottom: 2px solid var(--border-color);
+        padding-bottom: 0.5rem;
+      }
+
+      /* Width mappings for grid */
+      .col-12 {
+        grid-column: span 12;
+      }
+      .col-8 {
+        grid-column: span 8;
+      }
+      .col-6 {
+        grid-column: span 6;
+      }
+      .col-4 {
+        grid-column: span 4;
+      }
+
+      @media (max-width: 968px) {
+        .col-8,
+        .col-6,
+        .col-4 {
+          grid-column: span 12;
+        }
+      }
+
+      /* INTERACTIVE COMPONENT 1: CSS-Anatomy & Rule Builder */
+      .anatomy-box {
+        background: #0f172a;
+        border-radius: 12px;
+        padding: 1.5rem;
+        font-family: "Courier New", Courier, monospace;
+        font-size: 1.5rem;
+        line-height: 2;
+        position: relative;
+        margin-bottom: 1.5rem;
+      }
+
+      .element-highlight {
+        padding: 2px 8px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: all 0.2s;
+        display: inline-block;
+      }
+
+      .hl-selector {
+        background: rgba(56, 189, 248, 0.15);
+        color: var(--primary-accent);
+        border: 1px solid rgba(56, 189, 248, 0.4);
+      }
+      .hl-selector:hover,
+      .hl-selector.active {
+        background: var(--primary-accent);
+        color: #0f172a;
+      }
+
+      .hl-property {
+        background: rgba(244, 63, 94, 0.15);
+        color: var(--secondary-accent);
+        border: 1px solid rgba(244, 63, 94, 0.4);
+      }
+      .hl-property:hover,
+      .hl-property.active {
+        background: var(--secondary-accent);
+        color: #ffffff;
+      }
+
+      .hl-value {
+        background: rgba(52, 211, 153, 0.15);
+        color: var(--tertiary-accent);
+        border: 1px solid rgba(52, 211, 153, 0.4);
+      }
+      .hl-value:hover,
+      .hl-value.active {
+        background: var(--tertiary-accent);
+        color: #0f172a;
+      }
+
+      .anatomy-details {
+        background: var(--card-bg-light);
+        border-radius: 8px;
+        padding: 1rem;
+        margin-top: 1rem;
+        min-height: 80px;
+      }
+
+      .anatomy-details h4 {
+        color: var(--primary-accent);
+        margin-bottom: 0.25rem;
+        font-size: 1rem;
+      }
+
+      /* INTERACTIVE COMPONENT 2: Intern vs Extern Linker */
+      .tabs {
+        display: flex;
+        margin-bottom: 1rem;
+        background: var(--card-bg-light);
+        border-radius: 8px;
+        padding: 0.25rem;
+      }
+
+      .tab-btn {
+        flex: 1;
+        background: transparent;
+        border: none;
+        color: var(--text-muted);
+        padding: 0.5rem 1rem;
+        cursor: pointer;
+        border-radius: 6px;
+        font-weight: 600;
+        transition: all 0.2s;
+      }
+
+      .tab-btn.active {
+        background: var(--card-bg);
+        color: var(--primary-accent);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      }
+
+      .tab-content {
+        display: none;
+        background: #0f172a;
+        border-radius: 12px;
+        padding: 1rem;
+        font-family: "Courier New", Courier, monospace;
+        font-size: 0.9rem;
+        overflow-x: auto;
+        border: 1px solid var(--border-color);
+      }
+
+      .tab-content.active {
+        display: block;
+      }
+
+      /* COMPONENT 3: Selector Specificity Battle Game */
+      .specificity-game {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .specificity-bar {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        background: var(--card-bg-light);
+        padding: 0.75rem 1rem;
+        border-radius: 10px;
+        cursor: pointer;
+        border: 1px solid transparent;
+        transition: all 0.2s;
+      }
+
+      .specificity-bar:hover {
+        border-color: var(--primary-accent);
+        transform: translateX(4px);
+      }
+
+      .specificity-bar.active {
+        background: rgba(56, 189, 248, 0.1);
+        border-color: var(--primary-accent);
+      }
+
+      .specificity-badge {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #0f172a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        color: var(--primary-accent);
+        flex-shrink: 0;
+      }
+
+      .specificity-bar.active .specificity-badge {
+        background: var(--primary-accent);
+        color: #0f172a;
+        box-shadow: var(--glow-shadow);
+      }
+
+      .specificity-info {
+        flex: 1;
+      }
+
+      .specificity-title {
+        font-weight: bold;
+        font-size: 1rem;
+      }
+
+      .specificity-desc {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+      }
+
+      .specificity-meter {
+        background: #0f172a;
+        border-radius: 12px;
+        padding: 1rem;
+        border: 1px solid var(--border-color);
+      }
+
+      .meter-track {
+        background: var(--card-bg-light);
+        height: 12px;
+        border-radius: 6px;
+        position: relative;
+        overflow: hidden;
+        margin-top: 0.5rem;
+      }
+
+      .meter-fill {
+        height: 100%;
+        background: linear-gradient(
+          to right,
+          var(--tertiary-accent),
+          var(--primary-accent),
+          var(--secondary-accent)
+        );
+        width: 10%;
+        transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      /* COMPONENT 4: Interactive Typography Lab */
+      .lab-controls {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      @media (max-width: 600px) {
+        .lab-controls {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .control-group {
+        background: var(--card-bg-light);
+        padding: 0.8rem;
+        border-radius: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .control-group label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--primary-accent);
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .control-group input[type="range"] {
+        -webkit-appearance: none;
+        width: 100%;
+        height: 6px;
+        background: #0f172a;
+        border-radius: 3px;
+        outline: none;
+      }
+
+      .control-group input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: var(--primary-accent);
+        cursor: pointer;
+        box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+      }
+
+      .lab-preview {
+        background: #ffffff;
+        color: #1e293b;
+        padding: 1.5rem;
+        border-radius: 12px;
+        border: 4px solid var(--border-color);
+        max-height: 250px;
+        overflow-y: auto;
+        transition: all 0.3s;
+      }
+
+      .lab-preset-buttons {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 1rem;
+      }
+
+      .preset-btn {
+        background: var(--card-bg-light);
+        border: 1px solid var(--border-color);
+        color: var(--text-main);
+        padding: 0.4rem 0.8rem;
+        border-radius: 6px;
+        font-size: 0.8rem;
+        cursor: pointer;
+        flex: 1;
+        font-weight: 600;
+        transition: all 0.2s;
+      }
+
+      .preset-btn:hover {
+        background: var(--primary-accent);
+        color: #0f172a;
+      }
+
+      /* COMPONENT 5: Color Format Station */
+      .color-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+
+      @media (max-width: 600px) {
+        .color-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .color-preview-box {
+        width: 100%;
+        height: 100%;
+        min-height: 120px;
+        border-radius: 12px;
+        border: 3px solid var(--border-color);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+        font-weight: bold;
+        transition: background-color 0.2s;
+      }
+
+      .color-mixer {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .color-val-display {
+        font-family: monospace;
+        font-size: 0.85rem;
+        background: #0f172a;
+        padding: 0.25rem 0.5rem;
+        border-radius: 4px;
+        margin-top: 2px;
+      }
+
+      /* Mermaid flowchart simulation using clean pure CSS vectors */
+      .flowchart {
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        background: #0f172a;
+        padding: 1.2rem;
+        border-radius: 12px;
+        margin-top: 1rem;
+        border: 1px solid var(--border-color);
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .flow-node {
+        background: var(--card-bg-light);
+        border: 1px solid var(--primary-accent);
+        border-radius: 8px;
+        padding: 0.5rem 1rem;
+        font-size: 0.85rem;
+        text-align: center;
+        position: relative;
+      }
+
+      .flow-arrow {
+        color: var(--primary-accent);
+        font-weight: bold;
+      }
+
+      /* Guidelines / Best practices card list */
+      .rules-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .rule-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        background: var(--card-bg-light);
+        padding: 0.8rem;
+        border-radius: 8px;
+        border-left: 4px solid var(--tertiary-accent);
+      }
+
+      .rule-item.bad {
+        border-left-color: var(--secondary-accent);
+      }
+
+      .rule-icon {
+        font-size: 1.2rem;
+        line-height: 1;
+      }
+
+      .rule-content h5 {
+        font-size: 0.95rem;
+        margin-bottom: 0.15rem;
+        color: var(--text-main);
+      }
+
+      .rule-content p {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+      }
+
+      /* Info Badge bottom footer */
+      footer {
+        text-align: center;
+        margin-top: 3rem;
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        border-top: 1px solid var(--border-color);
+        padding-top: 1.5rem;
+      }
+
+      /* Highlight class for JS integration */
+      .anatomy-tag-info {
+        animation: pulse 1.5s infinite alternate;
+      }
+
+      @keyframes pulse {
+        from {
+          transform: scale(1);
+        }
+        to {
+          transform: scale(1.02);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="subtitle-badge">
+          Visueller &amp; Interaktiver Spickzettel
+        </div>
+        <h1>CSS-Grundlagen &amp; Syntax</h1>
+        <p>
+          Entdecke spielerisch, wie Du mit Cascading Style Sheets das Aussehen
+          Deiner HTML-Inhalte steuerst.
+        </p>
+      </header>
+
+      <div class="infographic-grid">
+        <!-- CARD 1: DIE ANATOMIE EINER CSS-REGEL -->
+        <section class="card col-8">
+          <h2>🧱 Anatomie einer CSS-Regel</h2>
+          <p
+            style="
+              margin-bottom: 1rem;
+              font-size: 0.9rem;
+              color: var(--text-muted);
+            "
+          >
+            Klicke auf die einzelnen Bestandteile der Regel unten, um zu sehen,
+            was sie bewirken.
+          </p>
+
+          <div class="anatomy-box">
+            <span
+              class="element-highlight hl-selector active"
+              id="elemSelector"
+              onclick="highlightAnatomy('selector')"
+              >p</span
+            >
+            { <br />&nbsp;&nbsp;<span
+              class="element-highlight hl-property"
+              id="elemProp"
+              onclick="highlightAnatomy('property')"
+              >color</span
+            >:
+            <span
+              class="element-highlight hl-value"
+              id="elemVal"
+              onclick="highlightAnatomy('value')"
+              >blue</span
+            >; <br />}
+          </div>
+
+          <div class="anatomy-details" id="anatomyDetails">
+            <h4 id="anatomyTitle">Selektor (p)</h4>
+            <p id="anatomyDesc">
+              Wählt aus, <strong>welches HTML-Element</strong> gestaltet werden
+              soll. In diesem Beispiel werden alle &lt;p&gt;-Elemente (Absätze)
+              auf der Webseite angesprochen.
+            </p>
+          </div>
+
+          <div class="flowchart">
+            <div class="flow-node">1. Selektor finden</div>
+            <div class="flow-arrow">➔</div>
+            <div class="flow-node">2. Eigenschaft bestimmen</div>
+            <div class="flow-arrow">➔</div>
+            <div class="flow-node">3. Wert anwenden</div>
+          </div>
+        </section>
+
+        <!-- CARD 2: CSS IN HTML EINBINDEN -->
+        <section class="card col-4">
+          <h2>🔗 CSS Einbindung</h2>
+          <p
+            style="
+              margin-bottom: 1rem;
+              font-size: 0.9rem;
+              color: var(--text-muted);
+            "
+          >
+            Wie verbindet man CSS mit HTML? Wechsel die Tabs für den Code:
+          </p>
+
+          <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('intern', this)">
+              🏠 Intern (style-Tag)
+            </button>
+            <button class="tab-btn" onclick="switchTab('extern', this)">
+              🌍 Extern (.css Datei)
+            </button>
+          </div>
+
+          <div id="tab-intern" class="tab-content active">
+            <span style="color: #94a3b8"
+              >&lt;!-- Im &lt;head&gt; Bereich --&gt;</span
+            >
+            <br /><span style="color: #38bdf8">&lt;style&gt;</span>
+            <br />&nbsp;&nbsp;<span style="color: #f43f5e">p</span> {
+            <br />&nbsp;&nbsp;&nbsp;&nbsp;color:
+            <span style="color: #34d399">blue</span>;
+            <br />&nbsp;&nbsp;&nbsp;&nbsp;font-size:
+            <span style="color: #34d399">18px</span>; <br />&nbsp;&nbsp;}
+            <br /><span style="color: #38bdf8">&lt;/style&gt;</span>
+          </div>
+
+          <div id="tab-extern" class="tab-content">
+            <span style="color: #94a3b8">&lt;!-- In der HTML-Datei --&gt;</span>
+            <br /><span style="color: #38bdf8">&lt;link</span> rel=<span
+              style="color: #34d399"
+              >"stylesheet"</span
+            >
+            <br />&nbsp;&nbsp;href=<span style="color: #34d399"
+              >"style.css"</span
+            ><span style="color: #38bdf8">&gt;</span>
+            <br />
+            <br /><span style="color: #94a3b8"
+              >/* In der style.css Datei */</span
+            >
+            <br /><span style="color: #f43f5e">p</span> {
+            <br />&nbsp;&nbsp;color: <span style="color: #34d399">purple</span>;
+            <br />}
+          </div>
+
+          <p
+            style="
+              font-size: 0.8rem;
+              color: var(--text-muted);
+              margin-top: 1rem;
+              line-height: 1.4;
+            "
+          >
+            <strong>Vorteil Extern:</strong> Struktur und Layout werden sauber
+            getrennt. Eine CSS-Datei kann für unzählige HTML-Seiten gleichzeitig
+            genutzt werden!
+          </p>
+        </section>
+
+        <!-- CARD 3: SPEZIFITÄT & SELEKTOREN -->
+        <section class="card col-6">
+          <h2>⚔️ Selektoren-Stärke (Spezifität)</h2>
+          <p
+            style="
+              margin-bottom: 1rem;
+              font-size: 0.9rem;
+              color: var(--text-muted);
+            "
+          >
+            Welcher Selektor gewinnt? Klicke auf die Selektoren, um das
+            Stärkeverhältnis zu laden.
+          </p>
+
+          <div class="specificity-game">
+            <div
+              class="specificity-bar active"
+              onclick="setSpecificity(10, 'element', this)"
+            >
+              <div class="specificity-badge">1</div>
+              <div class="specificity-info">
+                <div class="specificity-title">
+                  Element-Selektor (<span style="color: var(--primary-accent)"
+                    >p</span
+                  >)
+                </div>
+                <div class="specificity-desc">
+                  Sehr allgemein. Stylt alle Elemente dieses Typs auf der Seite.
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="specificity-bar"
+              onclick="setSpecificity(50, 'class', this)"
+            >
+              <div class="specificity-badge">10</div>
+              <div class="specificity-info">
+                <div class="specificity-title">
+                  Klassen-Selektor (<span style="color: var(--tertiary-accent)"
+                    >.wichtig</span
+                  >)
+                </div>
+                <div class="specificity-desc">
+                  Wiederverwendbare Gruppe. Stylt alle Elemente mit
+                  class="wichtig".
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="specificity-bar"
+              onclick="setSpecificity(100, 'id', this)"
+            >
+              <div class="specificity-badge">100</div>
+              <div class="specificity-info">
+                <div class="specificity-title">
+                  ID-Selektor (<span style="color: var(--secondary-accent)"
+                    >#logo</span
+                  >)
+                </div>
+                <div class="specificity-desc">
+                  Eindeutig &amp; einmalig. Überschreibt Klassen und Elemente
+                  spielend.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="specificity-meter" style="margin-top: 1rem">
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                font-size: 0.85rem;
+              "
+            >
+              <span>Spezifität-Gewalt:</span>
+              <span
+                id="specificityScore"
+                style="color: var(--primary-accent); font-weight: bold"
+                >Niedrig (Element-Selektor)</span
+              >
+            </div>
+            <div class="meter-track">
+              <div class="meter-fill" id="meterFill" style="width: 10%"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CARD 4: FARBSTATION (HEX, RGB, NAMEN) -->
+        <section class="card col-6">
+          <h2>🌈 Die CSS-Farbstation</h2>
+          <p
+            style="
+              margin-bottom: 1rem;
+              font-size: 0.9rem;
+              color: var(--text-muted);
+            "
+          >
+            Bewege die Farbregler (Rot, Grün, Blau) und beobachte, wie
+            Hexadezimal- (HEX) und RGB-System zusammenarbeiten.
+          </p>
+
+          <div class="color-grid">
+            <div class="color-mixer">
+              <div class="control-group">
+                <label>Rot <span id="rVal">29</span></label>
+                <input
+                  type="range"
+                  id="redRange"
+                  min="0"
+                  max="255"
+                  value="29"
+                  oninput="mixColors()"
+                />
+              </div>
+              <div class="control-group">
+                <label>Grün <span id="gVal">78</span></label>
+                <input
+                  type="range"
+                  id="greenRange"
+                  min="0"
+                  max="255"
+                  value="78"
+                  oninput="mixColors()"
+                />
+              </div>
+              <div class="control-group">
+                <label>Blau <span id="bVal">216</span></label>
+                <input
+                  type="range"
+                  id="blueRange"
+                  min="0"
+                  max="255"
+                  value="216"
+                  oninput="mixColors()"
+                />
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 0.5rem">
+              <div
+                class="color-preview-box"
+                id="colorPreview"
+                style="background-color: rgb(29, 78, 216)"
+              >
+                <span>Vorschau</span>
+              </div>
+              <div
+                style="
+                  font-size: 0.8rem;
+                  display: flex;
+                  flex-direction: column;
+                  gap: 0.25rem;
+                "
+              >
+                <div>
+                  HEX:
+                  <span
+                    class="color-val-display"
+                    id="hexVal"
+                    style="color: var(--primary-accent)"
+                    >#1d4ed8</span
+                  >
+                </div>
+                <div>
+                  RGB:
+                  <span
+                    class="color-val-display"
+                    id="rgbVal"
+                    style="color: var(--tertiary-accent)"
+                    >rgb(29, 78, 216)</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+          <p
+            style="
+              font-size: 0.8rem;
+              color: var(--text-muted);
+              margin-top: 1rem;
+              line-height: 1.4;
+            "
+          >
+            💡 <strong>Hexadezimal:</strong> Die ersten beiden Zeichen stehen
+            für Rot, das mittlere Paar für Grün, das letzte Paar für Blau.
+          </p>
+        </section>
+
+        <!-- CARD 5: INTERAKTIVES TYPOGRAFIE LAB (MAIN ATTRACTION FOR LESBARKEIT) -->
+        <section class="card col-12">
+          <h2>✍️ Interaktives Textgestaltung- &amp; Lesbarkeits-Labor</h2>
+          <p
+            style="
+              margin-bottom: 1rem;
+              font-size: 0.9rem;
+              color: var(--text-muted);
+            "
+          >
+            Passe die Eigenschaften an und erlebe direkt, wie wichtig die
+            CSS-Tipps aus dem Artikel für die Lesbarkeit im echten Web sind!
+          </p>
+
+          <div class="lab-controls">
+            <div class="control-group">
+              <label
+                >Schriftgröße (font-size): <span id="fsVal">18px</span></label
+              >
+              <input
+                type="range"
+                id="sizeRange"
+                min="12"
+                max="36"
+                value="18"
+                oninput="updateLab()"
+              />
+            </div>
+
+            <div class="control-group">
+              <label
+                >Zeilenhöhe (line-height): <span id="lhVal">1.6</span></label
+              >
+              <input
+                type="range"
+                id="heightRange"
+                min="1.0"
+                max="2.2"
+                step="0.1"
+                value="1.6"
+                oninput="updateLab()"
+              />
+            </div>
+
+            <div class="control-group">
+              <label
+                >Schriftgewicht (font-weight):
+                <span id="fwVal">400</span></label
+              >
+              <input
+                type="range"
+                id="weightRange"
+                min="300"
+                max="900"
+                step="100"
+                value="400"
+                oninput="updateLab()"
+              />
+            </div>
+
+            <div class="control-group">
+              <label
+                >Maximale Zeilenbreite (max-width):
+                <span id="mwVal">65ch</span></label
+              >
+              <input
+                type="range"
+                id="widthRange"
+                min="20"
+                max="100"
+                value="65"
+                oninput="updateLab()"
+              />
+            </div>
+          </div>
+
+          <div
+            style="
+              margin-bottom: 0.5rem;
+              font-size: 0.85rem;
+              font-weight: bold;
+              color: var(--primary-accent);
+            "
+          >
+            VORSCHAU-ABSATZ:
+          </div>
+
+          <div class="lab-preview" id="labPreview">
+            <h3
+              style="margin-bottom: 0.5rem; font-size: 1.4rem"
+              id="labHeadline"
+            >
+              CSS macht Text besser lesbar
+            </h3>
+            <p id="labText">
+              Mit CSS kannst du Schriftgrößen, Zeilenhöhen und Hervorhebungen
+              gezielt steuern. So wird ein Text nicht nur schöner, sondern vor
+              allem klarer und angenehmer zu lesen. Versuche, die Zeilenhöhe auf
+              einen sehr engen Wert wie 1.0 zu reduzieren oder die Zeilenbreite
+              auf 100ch aufzublähen, um den Unterschied in der
+              Informationserfassung zu spüren.
+            </p>
+          </div>
+
+          <div class="lab-preset-buttons">
+            <button class="preset-btn" onclick="applyPreset(18, 1.6, 400, 65)">
+              🏆 Best Practice (Luftig &amp; Lesbar)
+            </button>
+            <button
+              class="preset-btn"
+              style="color: #f43f5e"
+              onclick="applyPreset(12, 1.0, 300, 100)"
+            >
+              ⚠️ Schlechtes Design (Gequetscht &amp; Klein)
+            </button>
+            <button class="preset-btn" onclick="applyPreset(26, 1.3, 700, 50)">
+              📢 Plakat-Stil (Groß &amp; Kräftig)
+            </button>
+          </div>
+        </section>
+
+        <!-- CARD 6: LESBARKEITS-REGELN AUS DEM ARTIKEL -->
+        <section class="card col-12">
+          <h2>📚 Die 6 goldenen Regeln der Web-Typografie</h2>
+          <div class="infographic-grid" style="gap: 1rem; width: 100%">
+            <div class="col-6">
+              <div class="rules-list">
+                <div class="rule-item">
+                  <span class="rule-icon">👀</span>
+                  <div class="rule-content">
+                    <h5>1. Genug Schriftgröße</h5>
+                    <p>
+                      Unter 16px wird es für viele mühsam. Verwende mindestens
+                      16px - 18px für Deinen Fließtext.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="rule-item">
+                  <span class="rule-icon">↕️</span>
+                  <div class="rule-content">
+                    <h5>2. Luftiger Zeilenabstand (line-height)</h5>
+                    <p>
+                      Nutze mindestens 1.5 für Fließtext, damit die Zeilen nicht
+                      miteinander verkleben.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="rule-item">
+                  <span class="rule-icon">⚖️</span>
+                  <div class="rule-content">
+                    <h5>3. Starker Kontrast</h5>
+                    <p>
+                      Sorge für mindestens 4.5:1 Helligkeitskontrast zwischen
+                      Text- und Hintergrundfarbe laut WCAG.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-6">
+              <div class="rules-list">
+                <div class="rule-item">
+                  <span class="rule-icon">📐</span>
+                  <div class="rule-content">
+                    <h5>4. Zeilenbreite beschränken</h5>
+                    <p>
+                      Nutze max-width: 65ch. Zu breite Zeilen strengen die Augen
+                      beim Zeilenwechsel extrem an.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="rule-item">
+                  <span class="rule-icon">👑</span>
+                  <div class="rule-content">
+                    <h5>5. Hierarchie etablieren</h5>
+                    <p>
+                      Überschriften (h1, h2) müssen sich durch font-size und
+                      font-weight klar vom Absatz abheben.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="rule-item rule-item bad">
+                  <span class="rule-icon">🚫</span>
+                  <div class="rule-content">
+                    <h5>6. Sparsame Hervorhebungen</h5>
+                    <p>
+                      Wenn alles fett, kursiv und rot gefärbt ist, ist am Ende
+                      nichts mehr hervorgehoben.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer>
+        <p>
+          Entworfen für CSS-Einsteiger &bull; Erstellt basierend auf dem
+          deutschen CSS-Einführungsartikel &bull; 2026
+        </p>
+      </footer>
+    </div>
+
+    <script>
+      /* 1. INTERACTIVE ANATOMY */
+      function highlightAnatomy(part) {
+        // Remove all active states
+        document.getElementById("elemSelector").classList.remove("active");
+        document.getElementById("elemProp").classList.remove("active");
+        document.getElementById("elemVal").classList.remove("active");
+
+        const title = document.getElementById("anatomyTitle");
+        const desc = document.getElementById("anatomyDesc");
+
+        if (part === "selector") {
+          document.getElementById("elemSelector").classList.add("active");
+          title.innerHTML =
+            'Selektor (<span style="color: var(--primary-accent)">p</span>)';
+          desc.innerHTML =
+            "Wählt aus, <strong>welches HTML-Element</strong> auf der Webseite gestaltet werden soll. In diesem Fall betrifft es alle &lt;p&gt;-Elemente (Absatztexte).";
+        } else if (part === "property") {
+          document.getElementById("elemProp").classList.add("active");
+          title.innerHTML =
+            'Eigenschaft (<span style="color: var(--secondary-accent)">color</span>)';
+          desc.innerHTML =
+            "Bestimmt, <strong>was</strong> an dem Element verändert werden soll. Hier wird die Eigenschaft für die Textfarbe (color) angesprochen.";
+        } else if (part === "value") {
+          document.getElementById("elemVal").classList.add("active");
+          title.innerHTML =
+            'Wert (<span style="color: var(--tertiary-accent)">blue</span>)';
+          desc.innerHTML =
+            'Legt fest, <strong>wie</strong> sich das Element verhält. Hier weisen wir der Textfarbe den Wert "blue" (Blau) zu.';
+        }
+      }
+
+      /* 2. TABS INTERN VS EXTERN */
+      function switchTab(tabId, element) {
+        // Hide all tabs content
+        document.getElementById("tab-intern").classList.remove("active");
+        document.getElementById("tab-extern").classList.remove("active");
+
+        // Remove active class from buttons
+        const buttons = element.parentNode.querySelectorAll(".tab-btn");
+        buttons.forEach((btn) => btn.classList.remove("active"));
+
+        // Show active tab
+        document.getElementById("tab-" + tabId).classList.add("active");
+        element.classList.add("active");
+      }
+
+      /* 3. SPECIFICITY METER GAME */
+      function setSpecificity(power, type, element) {
+        // Manage active visual state
+        const bars = element.parentNode.querySelectorAll(".specificity-bar");
+        bars.forEach((bar) => bar.classList.remove("active"));
+        element.classList.add("active");
+
+        // Adjust meter progress bar
+        const fill = document.getElementById("meterFill");
+        const scoreLabel = document.getElementById("specificityScore");
+        fill.style.width = power + "%";
+
+        if (type === "element") {
+          scoreLabel.innerText = "Niedrig (Element-Selektor: Macht)";
+          scoreLabel.style.color = "var(--primary-accent)";
+        } else if (type === "class") {
+          scoreLabel.innerText = "Mittlerwertig (Klassen-Selektor: Stärke 10)";
+          scoreLabel.style.color = "var(--tertiary-accent)";
+        } else if (type === "id") {
+          scoreLabel.innerText = "Extrem Stark (ID-Selektor: Stärke 100)";
+          scoreLabel.style.color = "var(--secondary-accent)";
+        }
+      }
+
+      /* 4. COLOR FORMAT STATION */
+      function rgbToHex(r, g, b) {
+        const componentToHex = (c) => {
+          const hex = c.toString(16);
+          return hex.length == 1 ? "0" + hex : hex;
+        };
+        return "#" + componentToHex(r) + componentToHex(g) + componentToHex(b);
+      }
+
+      function mixColors() {
+        const r = parseInt(document.getElementById("redRange").value);
+        const g = parseInt(document.getElementById("greenRange").value);
+        const b = parseInt(document.getElementById("blueRange").value);
+
+        document.getElementById("rVal").innerText = r;
+        document.getElementById("gVal").innerText = g;
+        document.getElementById("bVal").innerText = b;
+
+        const preview = document.getElementById("colorPreview");
+        preview.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+
+        const hex = rgbToHex(r, g, b);
+        document.getElementById("hexVal").innerText = hex;
+        document.getElementById("rgbVal").innerText = `rgb(${r}, ${g}, ${b})`;
+      }
+
+      /* 5. TYPOGRAPHY LAB */
+      function updateLab() {
+        const fs = document.getElementById("sizeRange").value;
+        const lh = document.getElementById("heightRange").value;
+        const fw = document.getElementById("weightRange").value;
+        const mw = document.getElementById("widthRange").value;
+
+        document.getElementById("fsVal").innerText = fs + "px";
+        document.getElementById("lhVal").innerText = lh;
+        document.getElementById("fwVal").innerText = fw;
+        document.getElementById("mwVal").innerText = mw + "ch";
+
+        const previewText = document.getElementById("labText");
+        const previewTitle = document.getElementById("labHeadline");
+
+        previewText.style.fontSize = fs + "px";
+        previewText.style.lineHeight = lh;
+        previewText.style.fontWeight = fw;
+        previewText.style.maxWidth = mw + "ch";
+      }
+
+      function applyPreset(fs, lh, fw, mw) {
+        document.getElementById("sizeRange").value = fs;
+        document.getElementById("heightRange").value = lh;
+        document.getElementById("weightRange").value = fw;
+        document.getElementById("widthRange").value = mw;
+
+        updateLab();
+      }
+    </script>
+  </body>
+</html>
