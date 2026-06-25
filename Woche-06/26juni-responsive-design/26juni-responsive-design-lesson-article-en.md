@@ -1,638 +1,934 @@
 ###### Topics
 
-Project Implementation
+Responsive Web Design
 
-- Planning and developing your own simple website
-- Applying HTML and CSS basics in a mini project
-- Structuring and designing content
+- Understanding the importance of responsive design
+- Learning the basic concepts of Mobile First
+- Adapting content for different screen sizes using simple techniques
 
-Presentation and Reflection
+Layout with Box Model and Flexbox
 
-- Briefly presenting your own project work
-- Reflecting on your own implementation
-- Exchanging feedback on structure, design, and clarity
-
-<br><br><br>
-
-# 🚀 Project Implementation
-
-When you plan and implement a **simple website of your own**, it's not just about “building something with HTML and CSS.” In reality, you’re learning several very important fundamentals of computer science and web development all at once:
-
-- **planning a project sensibly**
-- **structuring content logically**
-- **building a clean foundation with HTML**
-- **using CSS to purposefully design the look**
-- **making decisions deliberately and being able to explain them later**
-
-A small website is a very good mini-project because it lets you experience the entire process of a technical project with a manageable example: from the idea to the finished presentation.
-
-Often, this is exactly the most important learning step: not just writing code, but understanding **why you build something in a certain way**.
+- Understanding the Box Model with Margin, Border, Padding, and Content
+- Building simple layouts with Flexbox
+- Controlling the alignment and arrangement of elements with Flexbox
 
 <br><br><br>
 
-## 🧭 Planning and Developing Your Own Simple Website
+# 📱 Responsive Web Design
 
-Before you write HTML tags or pick colors, you need a **clear plan**. Especially beginners often make the mistake of just jumping into the code. That feels productive but often leads to a confusing site, or you end up having to rebuild everything again.
+Responsive web design means that a website adapts to different screen sizes and device characteristics. The same page should look good and remain usable on a small smartphone, a tablet, a laptop, and a large monitor. The goal is not just that "everything gets smaller or larger," but rather that content, spacing, navigation, and arrangement respond in a way that people can comfortably read and use the page ([Responsive design](https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Responsive_Design)).
 
-A good plan doesn’t mean you have to spend hours on theory. It’s enough if you answer these three simple questions:
+In the past, websites were often built for a fixed width, for example only for desktop screens. This quickly causes problems today: text becomes too wide, buttons too small, images overflow the screen, or menus become barely usable on phones. Responsive design solves exactly this problem.
 
-1. **What is my website about?**
-2. **Who is the website for?**
-3. **Which content should people see and understand right away?**
-
-If you can answer these questions, everything else becomes much easier.
-
-### 🧠 What Matters in Planning
-
-A simple website usually needs a clear core. For example:
-
-- a personal introduction page
-- a hobby page
-- a small portfolio site
-- an info page on a topic
-- a project page about a self-created product or learning project
-
-It’s important not to take on too much at once. A mini-project should be **manageable**. That makes sense academically because you learn best by focusing on a few core skills and implementing them cleanly.
-
-A typical plan for a small website might look like this:
-
-| Step | Question | Result |
-|---|---|---|
-| Determine topic | What is the topic of the site? | Clear project idea |
-| Define goal | What should visitors understand or do? | Purpose of the site |
-| Gather content | What texts, images, info do I need? | Raw material |
-| Plan structure | What sections does the page need? | Page layout |
-| Set design roughly | What colors, font sizes, spaces fit? | Visual direction |
-| Implement | Write HTML + CSS | Functioning site |
-| Review | Is everything understandable, readable, and logical? | Improved version |
-
-### 🗂️ Typical Basic Structure of a Simple Website
-
-A simple website often consists of just a few, clearly defined sections. That’s actually a good thing because it helps visitors find their way quickly.
-
-For example:
-
-- **Header** with title or name
-- **Introduction** with a short overview
-- **Main content** with information
-- **optionally an image or small gallery**
-- **Contact or closing section**
-- **Footer** with additional info
-
-HTML even offers semantic elements like `<header>`, `<main>`, `<section>`, and `<footer>` designed to make a page’s structure clear ([HTML elements reference](https://developer.mozilla.org/en-US/docs/Web/HTML/Element)).
-
-This is important because a website should not only look good visually for people, but also be clearly structured for browsers, search engines, and assistive technologies. A logically structured page is not just “neat” but also technically sensible.
-
-### 🧱 From Plan to Implementation
-
-Developing a website is usually not a straight path, but rather a small cycle:
-
-```mermaid
-flowchart TD
-    A[Idea] --> B[Gather content]
-    B --> C[Plan structure]
-    C --> D[Write HTML]
-    D --> E[Style with CSS]
-    E --> F[Test the page]
-    F --> G[Improve]
-    G --> D
-```
-
-This is an important learning point: **Web development is iterative**. You build something, look at it, spot problems, and improve it. That's exactly how professionals work.
-
-For example, if you notice your headline is too long, a text block feels too wide, or an image is badly placed, that’s not a negative “mistake” but a normal part of the development process.
-
-<br><br><br>
-
-## 🧩 Applying HTML and CSS Basics in a Mini Project
-
-HTML and CSS have different jobs. Understanding this distinction clearly is one of the most important fundamentals.
-
-**HTML** is responsible for the **structure and meaning** of the content.  
-**CSS** is responsible for the **appearance and layout**.
-
-MDN describes HTML as a markup language for structuring content and CSS as a style sheet language for describing the presentation of documents ([HTML: HyperText Markup Language](https://developer.mozilla.org/en-US/docs/Web/HTML), [CSS: Cascading Style Sheets](https://developer.mozilla.org/en-US/docs/Web/CSS)).
-
-Many beginners mentally mix these two levels. But learning is much easier if you clearly separate them:
-
-- HTML answers: **What is this?**
-- CSS answers: **How does it look?**
-
-### 🏗️ HTML Basics Explained Clearly
-
-HTML is made up of elements that structure the content. Typical basic elements include:
-
-- Headings like `<h1>`, `<h2>`
-- Paragraphs with `<p>`
-- Images with `<img>`
-- Links with `<a>`
-- Lists with `<ul>` or `<ol>`
-- Sections such as `<header>`, `<main>`, `<section>`, `<footer>`
-
-A simple basic HTML structure might look like this:
+A very important technical foundation is the so-called _viewport_. For the browser to correctly scale the page on mobile devices, the HTML `<head>` typically contains this meta tag: ([Using the viewport meta tag](https://developer.mozilla.org/en-US/docs/Web/HTML/Viewport_meta_tag))
 
 ```html
-<!DOCTYPE html>
-<html lang="de">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Meine Webseite</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <header>
-    <h1>Willkommen auf meiner Webseite</h1>
-    <p>Hier stelle ich mein Projekt vor.</p>
-  </header>
-
-  <main>
-    <section>
-      <h2>Über mich</h2>
-      <p>Ich interessiere mich für Webentwicklung und Gestaltung.</p>
-    </section>
-
-    <section>
-      <h2>Mein Projekt</h2>
-      <p>In diesem Mini-Projekt habe ich eine einfache Webseite erstellt.</p>
-    </section>
-  </main>
-
-  <footer>
-    <p>© 2026 Meine Webseite</p>
-  </footer>
-</body>
-</html>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 ```
 
-You can clearly see the difference between content and design here: The HTML defines **what content exists and how it’s organized**, but not yet how everything actually looks.
+Without this tag, the mobile browser often acts as though the page is designed for a much wider desktop screen. Then everything appears tiny.
 
-### 🎨 CSS Basics Explained Clearly
+<br><br><br>
 
-CSS styles the HTML structure. With it, you can define for example:
+## 📖 Understanding the Importance of Responsive Design
 
-- Colors
-- Fonts
-- Spacing
-- Widths
-- Borders
-- Backgrounds
-- Arrangement of elements
+At its core, responsive means: **The layout is flexible, not rigid.**
 
-A simple example:
+A responsive website typically adapts these things:
+
+- the width of sections
+- the arrangement of columns
+- the size and scaling of images
+- font sizes and spacing
+- navigation
+- the amount of content visible at once
+
+Imagine a news website. On a large screen, three columns might sit side by side: navigation on the left, articles in the middle, additional info on the right. On a smartphone, that would be impractical. Instead, content is often shown vertically: important content first, then additional sections. That is responsive thinking.
+
+An important point: **Responsive doesn't automatically mean "identical on all devices"**. It rather means: _equally usable on all devices_. The presentation can change as long as usability remains sound.
+
+A simple comparison makes the difference clear:
+
+| Approach          | Behavior                                           |
+| ----------------- | -------------------------------------------------- |
+| Fixed Website     | Often has a rigid width, e.g., 1200px              |
+| Responsive Design | Responds to available width and adapts accordingly |
+| Desktop-centric   | Often becomes too small or cluttered on phones     |
+| User-centric      | Reorganizes content to suit device size            |
+
+A core principle in responsive design is: **Content takes priority over decoration**. First and foremost, what's important must be readable and usable. Fine visual details come later.
+
+A few typical techniques are:
+
+- relative widths like `%`
+- flexible units like `rem`, `vw`, or `clamp()`
+- images with `max-width: 100%`
+- Media Queries to deliberately change layouts at specific widths ([Using media queries](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_media_queries/Using_media_queries))
+
+A very simple example of a non-responsive and a responsive image:
 
 ```css
-body {
-  font-family: Arial, sans-serif;
-  background-color: #f5f7fb;
-  color: #222;
-  margin: 0;
-  padding: 0;
+/* bad for small devices */
+img {
+  width: 900px;
 }
 
-header, main, footer {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 20px;
-}
-
-h1 {
-  color: #1e3a8a;
-}
-
-section {
-  background-color: white;
-  padding: 16px;
-  margin-bottom: 20px;
-  border-radius: 10px;
+/* much better */
+img {
+  max-width: 100%;
+  height: auto;
 }
 ```
 
-This immediately gives the page a more pleasant look. It shows how much CSS can change the effect of a website, even though the content stays the same.
-
-### 🔍 Why a Mini Project is So Helpful
-
-If you learn HTML and CSS in isolation, focusing only on single tags or properties, much remains abstract. In a mini project, by contrast, you immediately see the purpose:
-
-- A heading is not just a tag, but helps orientation.
-- A paragraph is not just text, but conveys information.
-- Spacing is not just “decorative” but improves readability.
-- A color is not just pretty, but influences perception.
-- Navigation structure determines how understandable your site is.
-
-This is educationally valuable: You’re not just learning technology in isolation, but in context.
-
-### 🧭 Which HTML and CSS Basics You Will Actually Use
-
-In a simple project, you usually use just those basics that are truly important in the beginning:
-
-| Area | Typical content |
-|---|---|
-| HTML structure | `html`, `head`, `body`, `title`, `meta` |
-| Content elements | `h1` to `h3`, `p`, `img`, `a`, `ul`, `li` |
-| Semantic elements | `header`, `main`, `section`, `footer`, possibly `nav` |
-| CSS basics | `color`, `background-color`, `font-family`, `margin`, `padding` |
-| Box model | Inner and outer spacing, widths, borders |
-| Simple layouts | Centering, columns, cards, Flexbox basics |
-
-Especially the **CSS box model** is a key principle. Each element, in simple terms, consists of content, padding, border, and margin. This is a core concept in page design ([The box model](https://developer.mozilla.org/en-US/docs/Learn/CSS/Building_blocks/The_box_model)).
-
-If you understand why an element is too tight, too wide, or too close to another, you already think like someone who consciously designs web layouts.
-
-### 🧪 Typical Beginner Mistakes – and Why They Happen
-
-At the start, the same problems often occur:
-
-- too many different font sizes
-- too many colors
-- missing spacing
-- unordered heading structure
-- walls of text without paragraphs
-- images without reasonable size
-- restless layout
-
-These mistakes are normal. They're usually made because beginners create designs by gut feeling. With more practice, you learn that good web design is mainly based on **clarity, repetition, and order**.
-
-A good website doesn’t need many effects. Above all, it needs:
-
-- a clear structure
-- a readable font
-- sensible spacing
-- visual consistency
-
-### ♿ Consider Understandability and Accessibility from the Start
-
-When you structure content, **accessibility** also matters. This means the page should be as usable and understandable as possible for everyone. This includes meaningful headings, alt text for images, and sufficient contrast between text and background. The Web Content Accessibility Guidelines emphasize exactly these principles ([Web Content Accessibility Guidelines (WCAG) 2 Overview](https://www.w3.org/WAI/standards-guidelines/wcag/)).
-
-This isn't an “extra topic for later,” but is part of good technical craftsmanship. A page is only truly well designed when it's not only pretty, but also understandable and readable.
-
-For example:
-
-- dark text on a light background is often easier to read
-- headings should be logically nested
-- images should fit the content and support the text
-- links should be recognizable
-- text blocks should not be too wide
-
-If you keep these points in mind, your site will automatically look more professional.
+In the second case, the image is never wider than its container. This prevents it from overflowing the screen.
 
 <br><br><br>
 
-## 🏛️ Structuring and Designing Content
+## 📲 Learning the Basic Concepts of Mobile First
 
-Here lies a crucial idea: **Structure** and **design** are not the same, but they work together.
+**Mobile First** means: You design and code for small screens first, then expand the layout for larger ones. This approach is very common today because small displays set the strictest constraints. If something is clear and usable there, it's often easy to expand for larger devices ([Responsive design](https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Responsive_Design)).
 
-- **Structure** means: what content is there, in what order, in what sections?
-- **Design** means: what does this content look like so it’s effective and easy to understand?
+The opposite would be to build a complex desktop version first and later struggle to "squeeze" everything down to a smartphone. This often results in messy CSS and poor user guidance.
 
-Many beginners focus first on design because colors and shapes are immediately visible. But structure is actually more important. If the structure is bad, even beautiful design cannot save the site.
+With Mobile First, you ask yourself:
 
-### 🧱 What “Structuring Content” Really Means
+- What is the most important content?
+- What must be visible immediately?
+- Which elements really need space?
+- What can be added or rearranged differently on larger screens?
 
-Structuring content means arranging information in a logical order. This is similar to a good speech or well-written text.
+The technical implementation usually happens like this:
 
-A meaningful structure unconsciously answers these questions:
+1. You write the standard rules for small screens.
+2. Then you use `@media (min-width: ...)` to expand the layout starting at a certain width ([Using media queries](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_media_queries/Using_media_queries)).
 
-- What is the main topic?
-- What is especially important?
-- What comes first?
-- What belongs together?
-- What is more like additional information?
+A typical pattern looks like this:
 
-If you can look at a website and instantly understand what it's about, the structure is usually good.
+```css
+/* Standard: mobile */
+.container {
+  display: block;
+}
 
-A classic pattern for a small project page might be:
+/* from 768px: Tablet/Desktop */
+@media (min-width: 768px) {
+  .container {
+    display: flex;
+    gap: 2rem;
+  }
+}
+```
 
-1. **Title / Introduction**
-2. **Brief explanation of the topic**
-3. **Main content**
-4. **Visual supplements**
-5. **Ending or contact**
+The browser reads this as: "First, simple mobile presentation. If there's enough space, then use a more flexible arrangement."
 
-It sounds simple, but it's just this kind of order that makes websites understandable.
-
-### 🏷️ The Role of Headings
-
-Headings are not just bigger text. They are orientation points. They show visitors:
-
-- where they are
-- what comes next
-- which topics belong together
-
-That’s why a clean heading hierarchy is important. Usually there should be one main heading `<h1>`, then appropriate subheadings `<h2>`, with further subdivisions `<h3>` if needed. MDN describes this kind of structuring as a key part of a page’s organization ([Heading elements](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/Heading_Elements)).
-
-If you pick headings just for their appearance, chaos quickly ensues. It's better to set the structural level first, then adjust the design with CSS.
-
-### 📝 Formatting Texts Well
-
-Especially with small websites, people often underestimate how important good texts are. Even a technically correct site feels weak if the texts are messy or hard to understand.
-
-Pay attention to:
-
-- short, clear paragraphs
-- comprehensible phrasing
-- a logical order
-- no needlessly complicated sentences
-- clear statements instead of filler words
-
-This is particularly interesting for learning: If you can explain a topic well on your website, it shows that you've really understood it. Good structure is thus also a sign of real understanding.
-
-### 🖼️ Using Images and Visual Elements Sensibly
-
-Images can really enhance a website, but only if they serve a purpose. An image should fit the content, not just fill a gap.
-
-An image can, for example:
-
-- explain something
-- draw attention
-- create a mood
-- add information
-- make the site more personal
-
-But images shouldn't replace structure. An image is a supplement, not a substitute for clear content.
-
-In HTML, images often include an `alt` attribute. This describes the image for situations where the image can’t load or needs to be interpreted by assistive technology ([`<img>`: The Image Embed element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img)).
-
-### 🎨 What “Designing” Really Means
-
-Design isn’t just about “making things pretty.” Good design directs the eye, creates order, and helps understanding.
-
-Key design factors include:
-
-| Design Factor | Effect |
-|---|---|
-| Color | draws attention, creates mood |
-| Font size | shows importance |
-| Spacing | provides air and order |
-| Alignment | gives calm and clarity |
-| Contrast | improves readability |
-| Repetition | makes the design consistent |
-| Whitespace | prevents overload |
-
-**Spacing** in particular is often an “aha!” moment for beginners. If elements have enough space, the page immediately looks calmer, more structured, and more professional.
-
-### 🎯 Thinking of Structure and Design Together
-
-The best effect is achieved when structure and design support each other.
-
-For example:
-
-- The most important message is at the top.
-- It gets a clear main heading.
-- Below it is a short introductory text.
-- There’s enough space between sections.
-- The colors are restrained and consistent.
-- Important elements are clearly highlighted.
-
-Then you don't just have a “functioning” site but also one that is **understandable**. That’s exactly what Core Tech Fundamentals is about: not just using technology correctly, but using it sensibly.
-
-<br><br><br>
-
-# 🗣️ Presentation and Reflection
-
-The actual project work is only part of the learning process. The second important part is that you **present**, **explain**, and **reflect on** your work.
-
-Why is this so important?
-
-Because you only really grasp a project once you can say:
-
-- what you did,
-- why you did it that way,
-- what worked well,
-- what was difficult,
-- and what you would do differently next time.
-
-That’s not a side issue, but a very central part of good learning. In technical professions, it's not enough to just build something—you also need to explain decisions and assess outcomes.
-
-<br><br><br>
-
-## 🎤 Briefly Presenting Your Own Project Work
-
-A brief project presentation doesn’t mean explaining every line of code. It’s about communicating the key points understandably.
-
-A good short presentation usually answers these questions:
-
-- **What is the goal of your website?**
-- **What content does it show?**
-- **How is it structured?**
-- **Which HTML and CSS basics did you use?**
-- **What mattered to you in the design?**
-
-### 🧭 A Useful Order for the Presentation
-
-When you explain your website, a clear sequence helps. For example:
-
-1. **Topic and goal**
-2. **Site structure**
-3. **important technical elements**
-4. **design decisions**
-5. **special challenges**
-
-This is much clearer than just starting somewhere.
-
-### 🏗️ What You Can Demonstrate Technically
-
-With a mini website, you don’t need to show off complex technology. Even simple, clearly explained decisions are valuable.
-
-For example, you could say:
-
-- You used semantic HTML elements to logically structure the page.
-- You chose CSS colors and spacing to make the content easy to read.
-- You divided the content into sections to make orientation easier.
-- You made sure headings sensibly structure the content.
-
-This shows you didn’t just “build something” but made conscious design choices.
-
-### 👀 Why the Presentation Is So Important
-
-When you present your own project, you train several skills at once:
-
-- technical understanding
-- communication skills
-- technical language
-- self-observation
-- reasoning
-
-So you’re not just learning web development, but also how to make technical work understandable. That’s extremely valuable in school, university, training, and jobs.
-
-<br><br><br>
-
-## 🤔 Reflecting on Your Own Implementation
-
-Reflection means consciously reviewing your work afterwards—not to criticize yourself, but to learn from it.
-
-Many associate reflection only with “finding mistakes.” In reality, it’s about more:
-
-- What worked well?
-- Why did it work well?
-- Where did problems arise?
-- What did I learn in the process?
-- What would I do differently in the next project?
-
-This step is what turns an activity into real learning.
-
-### 🛠️ Reflection in Web Development
-
-With your website, you could look at several aspects:
-
-| Area | Possible Reflection |
-|---|---|
-| Planning | Was my original plan clear enough? |
-| Structure | Is the layout logical and easy to understand? |
-| HTML | Did I mark up the content sensibly? |
-| CSS | Does the design support readability? |
-| Content | Is the text clear and appropriate? |
-| Process | What was easy, what was hard? |
-
-This kind of reflection helps you understand not only the result, but your path getting there.
-
-### 🧠 Why Reflection is So Academically Valuable
-
-Especially in technical subjects, reflection is a sign of real understanding. Those who can reflect, recognize connections:
-
-- Why was my site confusing?
-- Why did the layout seem chaotic at first?
-- Why did it get better after I adjusted the spacing?
-- Why does clear heading structure help?
-
-Then you don’t just learn isolated solutions, but principles. And principles can be applied to new projects.
-
-### 🌱 Treating Mistakes as Learning Material
-
-A very important point is your attitude toward mistakes. Mistakes are normal in projects:
-
-- an element is in the wrong spot
-- colors don’t go together
-- text is too long
-- an image is too big
-- spacing feels chaotic
-
-None of this means failure. It’s material for learning. Good developers are always revising. The first version is rarely the best version.
-
-If you can say:  
-“In the beginning my page was too crowded, so I reduced the content and worked with more space,”  
-that’s strong reflection. You’re showing development.
-
-<br><br><br>
-
-## 💬 Exchanging Feedback on Structure, Design, and Clarity
-
-Feedback is one of the most valuable parts of a project. When others look at your website, they often notice things you no longer see yourself. That’s because you know your own site very well, while others are experiencing it for the first time.
-
-That’s why feedback is especially important for:
-
-- **Structure**
-- **Design**
-- **Clarity**
-
-### 🧭 Feedback on Structure
-
-Structure is about whether the layout is logical.
-
-Typical questions include:
-
-- Is it immediately clear what the site is about?
-- Is the order of content sensible?
-- Do the sections fit well together?
-- Can you find important information quickly?
-
-If you get feedback such as “I wasn’t sure where to start” or “The most important information came very late,” that’s about your site’s information architecture.
-
-### 🎨 Feedback on Design
-
-Design feedback deals with visual impact.
-
-It might be about:
-
-- Are the colors pleasant and suitable?
-- Is the font easy to read?
-- Is there enough spacing?
-- Does the page feel calm or cluttered?
-- Are important elements visibly emphasized?
-
-Importantly, design is not just a matter of taste. Of course, there are subjective impressions, but many points can be assessed objectively, for example readability, contrast, or consistency. Sufficient contrast is key for good visibility ([Understanding Success Criterion 1.4.3: Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)).
-
-### 🧾 Feedback on Clarity
-
-Clarity concerns whether your content is clear and understandable.
-
-For example:
-
-- Are the texts easy to understand?
-- Are terms clearly explained?
-- Is the language appropriate for the audience?
-- Does the layout support understanding?
-- Are headings and content consistent?
-
-This point especially shows that web development isn’t just technical. A good website communicates information so people can grasp it quickly.
-
-### 🔄 What Good Feedback Exchange Looks Like
-
-Good feedback is not just “I like it” or “I don’t like it.” Helpful feedback is concrete.
-
-Instead of:
-
-- “The design is weird.”
-
-Better:
-
-- “The font is a bit small, so the text is hard to read.”
-- “The sections are good, but more spacing would make the page calmer.”
-- “The main headline is clear, but the second section could use a more specific title.”
-
-Such exchange is valuable because it directly addresses structure, design, and impact.
-
-### 🤝 Why Feedback is So Important for Proper Learning
-
-When learning, you quickly get a blind spot: you know what you meant, so you no longer notice if it’s clear to others. Feedback breaks through exactly this problem.
-
-In a project focused on web fundamentals, feedback helps you
-
-- sharpen your technical thinking,
-- take the users’ perspective,
-- improve your decisions,
-- and realistically assess your work’s quality.
-
-This is a crucial step from “I built something” to “I implemented something sensibly and understandably.”
-
-### 🔁 Typical Feedback and Improvement Process
+This is the basic logic of Mobile First:
 
 ```mermaid
 flowchart LR
-    A[Website created] --> B[Presentation]
-    B --> C[Receive feedback]
-    C --> D[Check structure]
-    C --> E[Check design]
-    C --> F[Check clarity]
-    D --> G[Make improvements]
-    E --> G
-    F --> G
+    A[Mobile Base] --> B[Important Content First]
+    B --> C[Simple, Narrow Presentation]
+    C --> D[min-width Breakpoint]
+    D --> E[More Space Available]
+    E --> F[More Columns, Larger Spacing, Additional Elements]
 ```
 
-This process shows that presentation and reflection aren’t extras, but are directly part of quality improvement.
+Why is Mobile First so didactically and technically sensible?
+
+### Content Gets Clearly Prioritized
+
+On small screens, there's no room for unnecessary things. This forces you to decide cleanly what's really important. This almost always improves design quality.
+
+### CSS Often Stays Cleaner
+
+When you start small and expand later, you usually write fewer overriding rules. Your CSS becomes clearer and more maintainable.
+
+### Performance Often Benefits
+
+People using mobile devices don't always have the best connection or fastest device. A simple, lean start is often the better choice. This is also an important concept in web performance culture from Google and web.dev ([Responsive web design basics](https://web.dev/responsive-web-design-basics/)).
+
+### Mobile First Doesn't Mean "Phones Only"
+
+This is a common misunderstanding. Mobile First doesn't mean desktop is unimportant. It just means: You start with the smallest sensible version and build upward.
 
 <br><br><br>
 
-## 🧠 Why These Points Matter in the Context of Core Tech Fundamentals
+## 🧩 Adapting Content for Different Screen Sizes Using Simple Techniques
 
-At its core, this is about fundamental technical skills that go far beyond a single website.
+You don't need complicated frameworks for the start. Many adaptations can be solved with just a few very basic CSS techniques.
 
-When you plan, implement, present, and reflect on a simple website, you simultaneously learn to:
+### Fluid Widths Instead of Rigid Pixel Values
 
-- **break down problems into sub-tasks**
-- **think of structure before appearance**
-- **use tools intentionally**
-- **justify technical decisions**
-- **take feedback and improve**
+If a container is always `1200px` wide, it won't fit on small devices. It's often better to work with `width: 100%` and `max-width`.
 
-These are basic skills in computer science and technical projects in general.
+```css
+.wrapper {
+  width: 100%;
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+```
 
-A mini website might seem small at first glance. But in reality, you’re training many essential ways of thinking:
+This means:
 
-- systematic working
-- clean structuring
-- understandable presentation
-- iterative improvement
-- conscious self-reflection
+- The area can use the full available width.
+- But it won't get infinitely wide.
+- With `margin: 0 auto` it gets centered.
 
-And that’s exactly what good technical learning involves: not just knowing content by heart, but **understanding it through application**, **improving through feedback**, and **anchoring it permanently through reflection**.
+### Making Images Flexible
+
+```css
+img {
+  max-width: 100%;
+  height: auto;
+}
+```
+
+This makes images shrink along with the screen, instead of overflowing. This very principle is one of the simplest and most important responsive techniques.
+
+### Thinking About Spacing and Typography Flexibly
+
+Rigid font sizes can look unharmonious on small or very large screens. Using `rem` instead of `px` alone makes many things more flexible, because `rem` is based on the base font size ([Values and units](https://developer.mozilla.org/en-US/docs/Learn/CSS/Building_blocks/Values_and_units)).
+
+A modern example is `clamp()`:
+
+```css
+h1 {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+}
+```
+
+This roughly means:
+
+- not smaller than `1.8rem`
+- not larger than `3rem`
+- in between, the size can be based on the viewport
+
+### Adjusting Layouts with Media Queries
+
+If content should be stacked vertically on small screens and side-by-side on larger ones, you can control this with a media query.
+
+```css
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+@media (min-width: 48rem) {
+  .cards {
+    flex-direction: row;
+  }
+}
+```
+
+Here cards are displayed vertically on mobile devices and side-by-side from `48rem` onward.
+
+### Simplifying Navigation
+
+A horizontal menu with many items often doesn't work well on small devices. For example, on narrow displays you can arrange elements vertically or use a more compact menu.
+
+```css
+nav ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+}
+
+@media (min-width: 50rem) {
+  nav ul {
+    flex-direction: row;
+  }
+}
+```
+
+### Reordering Content, but Carefully
+
+With CSS you can change the visual order. But technically, the original HTML order remains important, especially for screen readers and keyboard navigation. So you should write important content in a sensible order in the HTML and use CSS cautiously for reordering ([order](https://developer.mozilla.org/en-US/docs/Web/CSS/order)).
+
+### A Complete, Simple Example
+
+```html
+<section class="layout">
+  <article class="main">Main Content</article>
+  <aside class="sidebar">Sidebar</aside>
+</section>
+```
+
+```css
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.main,
+.sidebar {
+  padding: 1rem;
+  border: 1px solid #ccc;
+}
+
+@media (min-width: 60rem) {
+  .layout {
+    flex-direction: row;
+  }
+
+  .main {
+    flex: 2;
+  }
+
+  .sidebar {
+    flex: 1;
+  }
+}
+```
+
+On small devices, both sections are stacked vertically. On larger screens, they become two columns. This is exactly how it works in practice quite often: start small, then expand.
+
+An important thought at the end of this section: **Don't adapt to device classes, adapt to your content.** It's often better to set a breakpoint where the layout "breaks" rather than rigidly thinking "Smartphone," "Tablet," and "Desktop" ([Responsive web design basics](https://web.dev/responsive-web-design-basics/)).
+
+<br><br><br>
+
+# 📦 Layout with Box Model and Flexbox
+
+If you want to design websites, you need to understand how the browser treats elements as boxes. Almost everything in HTML is a rectangle in the layout. This basic principle is called the **Box Model**. Much of CSS understanding builds on this. And when you want to arrange multiple such boxes flexibly side-by-side or stacked, **Flexbox** comes into play ([The box model](https://developer.mozilla.org/en-US/docs/Learn/CSS/Building_blocks/The_box_model), [Flexbox](https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Flexbox)).
+
+The Box Model explains _how large_ an element is and _what makes up_ that size. Flexbox explains _how multiple elements are arranged relative to each other_.
+
+<br><br><br>
+
+## 🧱 Understanding the Box Model with Margin, Border, Padding, and Content
+
+Each element essentially consists of four layers in CSS layout:
+
+1. **Content** – the actual content
+2. **Padding** – inner spacing
+3. **Border** – frame
+4. **Margin** – outer spacing
+
+You can think of this as nested areas:
+
+```text
+Margin
+└── Border
+    └── Padding
+        └── Content
+```
+
+Or in a table:
+
+| Area    | Meaning                        | Typical Question                          |
+| ------- | ------------------------------ | ----------------------------------------- |
+| Content | The actual content             | How large is text, image, or content?     |
+| Padding | Space between content and edge | How much air should be inside?            |
+| Border  | Visible frame                  | Should the element be bounded?            |
+| Margin  | Space outward                  | How far should it be from other elements? |
+
+Let's look at each one individually.
+
+<br><br><br>
+
+### 📄 Content
+
+The content area is what makes the element content-wise: text, image, form field, or other embedded content. When you set `width` and `height`, these values in the standard box model initially refer to the content area ([The box model](https://developer.mozilla.org/en-US/docs/Learn/CSS/Building_blocks/The_box_model)).
+
+Example:
+
+```css
+.box {
+  width: 200px;
+  height: 100px;
+}
+```
+
+This initially means: The actual content is 200px wide and 100px tall. Padding and border come on top of that.
+
+<br><br><br>
+
+### 🧸 Padding
+
+`padding` is the inner spacing between content and frame. It ensures text or other content doesn't stick directly to the edge.
+
+```css
+.box {
+  padding: 20px;
+}
+```
+
+If a box has a colored background, that background typically extends over the padding as well. This is important to understand: padding is "inside," not "outside."
+
+Typical use: buttons, cards, boxes with text, input fields. Almost everything looks more readable when there's enough padding.
+
+Example:
+
+```css
+button {
+  padding: 0.75rem 1.25rem;
+}
+```
+
+Here, padding makes the button not look like a tight, squeezed text line.
+
+<br><br><br>
+
+### 🖼️ Border
+
+`border` is the frame around padding and content.
+
+```css
+.box {
+  border: 2px solid black;
+}
+```
+
+A border can have width, style, and color. For example:
+
+- `1px solid #ccc`
+- `3px dashed red`
+- `4px dotted blue`
+
+Border isn't just decoration. It often helps with debugging. When you don't understand a layout, you can temporarily set outlines to make actual sizes and spacing visible.
+
+```css
+* {
+  outline: 1px solid red;
+}
+```
+
+This isn't a classic border, but a useful trick when examining layouts.
+
+<br><br><br>
+
+### ↔️ Margin
+
+`margin` is the outer spacing of an element. It determines how much space remains between it and other elements all around.
+
+```css
+.box {
+  margin: 20px;
+}
+```
+
+The difference is important:
+
+- `padding` creates space **inside** the box
+- `margin` creates space **outside** the box
+
+When two paragraphs need more air between them, you usually use `margin-bottom`. When text inside a card needs more air to the edge, you use `padding`.
+
+A classic example:
+
+```css
+.card {
+  padding: 1rem;
+  border: 1px solid #ddd;
+  margin-bottom: 1rem;
+}
+```
+
+Here the card has inner air through padding and spacing below to the next card through margin.
+
+<br><br><br>
+
+### 🧮 How the Actual Size of an Element Comes About
+
+The standard model in CSS is: the set `width` describes only the content. Padding and border are added on top. This can be surprising ([box-sizing](https://developer.mozilla.org/en-US/docs/Web/CSS/box-sizing)).
+
+Example:
+
+```css
+.box {
+  width: 200px;
+  padding: 20px;
+  border: 5px solid black;
+}
+```
+
+Then the actual total width is not 200px, but:
+
+- 200px content
+- 40px padding left + right
+- 10px border left + right
+
+So a total of **250px**.
+
+This is exactly why many developers use this rule:
+
+```css
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+```
+
+With `border-box`, `width` and `height` already include padding and border. This makes size calculation usually much more pleasant ([box-sizing](https://developer.mozilla.org/en-US/docs/Web/CSS/box-sizing)).
+
+Then:
+
+```css
+.box {
+  width: 200px;
+  padding: 20px;
+  border: 5px solid black;
+  box-sizing: border-box;
+}
+```
+
+Now the total width stays **200px**. The content area becomes proportionally smaller.
+
+This is a huge advantage in practice, especially for responsive layouts.
+
+<br><br><br>
+
+## ↔️ Building Simple Layouts with Flexbox
+
+**Flexbox** is a CSS layout model with which you can arrange elements very well in one dimension: either in a row or in a column. It's ideal for navigation, card rows, toolbars, button groups, simple page areas, and many responsive layouts ([Flexbox](https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Flexbox)).
+
+The basic idea is simple:
+
+- An element becomes a **Flex Container**
+- Its direct children become **Flex Items**
+
+Example:
+
+```html
+<div class="container">
+  <div>Box 1</div>
+  <div>Box 2</div>
+  <div>Box 3</div>
+</div>
+```
+
+```css
+.container {
+  display: flex;
+}
+```
+
+As soon as `display: flex` is set, the children stand side-by-side by default.
+
+### Main Axis and Cross Axis
+
+Flexbox works with two axes:
+
+- **Main Axis** (_main axis_)
+- **Cross Axis** (_cross axis_)
+
+When `flex-direction: row` is active, then:
+
+- Main axis = horizontal
+- Cross axis = vertical
+
+When `flex-direction: column` is active, then:
+
+- Main axis = vertical
+- Cross axis = horizontal
+
+This is important because many properties relate to these axes.
+
+### A Simple Layout with Flexbox
+
+```css
+.container {
+  display: flex;
+  gap: 1rem;
+}
+```
+
+This makes the children sit side-by-side with a spacing of `1rem`.
+
+A realistic example for two columns:
+
+```html
+<div class="page">
+  <main class="content">Content</main>
+  <aside class="sidebar">Sidebar</aside>
+</div>
+```
+
+```css
+.page {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.content {
+  flex: 2;
+}
+
+.sidebar {
+  flex: 1;
+}
+```
+
+`flex: 2` and `flex: 1` here roughly mean: The content gets twice as much flexible space as the sidebar.
+
+### Flexbox and Responsiveness
+
+Flexbox is particularly powerful when a layout should wrap with limited space. For this, there's `flex-wrap`.
+
+```css
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.card {
+  flex: 1 1 250px;
+}
+```
+
+This roughly means:
+
+- `flex-grow: 1`
+- `flex-shrink: 1`
+- `flex-basis: 250px`
+
+The cards thus try to be about 250px wide, but are allowed to grow and shrink. If there isn't enough space, they wrap to the next line. This is extremely useful for responsive card layouts.
+
+A simple example for cards:
+
+```html
+<section class="cards">
+  <article class="card">Card 1</article>
+  <article class="card">Card 2</article>
+  <article class="card">Card 3</article>
+</section>
+```
+
+```css
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.card {
+  flex: 1 1 18rem;
+  padding: 1rem;
+  border: 1px solid #ccc;
+}
+```
+
+Depending on available width, one, two, or more cards sit side-by-side here. Without complicated calculations.
+
+<br><br><br>
+
+## 🎯 Controlling Alignment and Arrangement of Elements with Flexbox
+
+Flexbox becomes truly powerful when you deliberately control **where** elements sit and **how** they are distributed.
+
+The most important properties are these:
+
+| Property          | Effect                               |
+| ----------------- | ------------------------------------ |
+| `flex-direction`  | Direction of items: row or column    |
+| `justify-content` | Distribution along the main axis     |
+| `align-items`     | Alignment along the cross axis       |
+| `align-self`      | Individual alignment of an item      |
+| `flex-wrap`       | Wrapping to new rows/columns         |
+| `gap`             | Space between items                  |
+| `order`           | Visual order of an item              |
+| `flex`            | Growth, shrinkage, and base behavior |
+
+Let's look at this clearly.
+
+<br><br><br>
+
+### 🧭 `flex-direction`: In Which Direction Does the Layout Run?
+
+```css
+.container {
+  display: flex;
+  flex-direction: row;
+}
+```
+
+`row` means: The elements sit horizontally side-by-side.
+
+```css
+.container {
+  display: flex;
+  flex-direction: column;
+}
+```
+
+`column` means: The elements sit vertically stacked.
+
+This is often the first lever for responsive layouts: mobile `column`, later `row`.
+
+```css
+.layout {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 60rem) {
+  .layout {
+    flex-direction: row;
+  }
+}
+```
+
+<br><br><br>
+
+### ↔️ `justify-content`: How Are Elements Distributed Along the Main Axis?
+
+If the main axis is horizontal, `justify-content` distributes elements horizontally. If the main axis is vertical, then vertically.
+
+Example:
+
+```css
+.container {
+  display: flex;
+  justify-content: center;
+}
+```
+
+The elements are placed in the center of the main axis.
+
+Important values:
+
+- `flex-start` – at the start
+- `center` – in the middle
+- `flex-end` – at the end
+- `space-between` – first on the left, last on the right, evenly distributed in between
+- `space-around` – space around each item
+- `space-evenly` – even spacing everywhere
+
+Example for a navigation bar:
+
+```css
+nav ul {
+  display: flex;
+  justify-content: space-between;
+}
+```
+
+<br><br><br>
+
+### ↕️ `align-items`: How Are Elements Aligned on the Cross Axis?
+
+If the main axis is horizontal, then the cross axis is vertical. `align-items` then regulates vertical alignment.
+
+```css
+.container {
+  display: flex;
+  align-items: center;
+}
+```
+
+This centers the children on the cross axis.
+
+Common values:
+
+- `stretch` – default, elements get stretched
+- `flex-start` – at the top or at the start of the cross axis
+- `center` – in the middle
+- `flex-end` – at the bottom or at the end
+- `baseline` – aligned at text baselines
+
+Example with buttons of different heights:
+
+```css
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+```
+
+<br><br><br>
+
+### 🧩 `gap`: Clean Spacing Without Margin Hassle
+
+Previously, spacing between flex items was often built with complicated margin rules. Today, `gap` is the cleaner solution.
+
+```css
+.container {
+  display: flex;
+  gap: 1rem;
+}
+```
+
+This gives all direct flex items uniform spacing. It's easier to read and usually more robust.
+
+Especially when learning, `gap` is gold because you clearly define spacing where the group is controlled: in the container.
+
+<br><br><br>
+
+### 📏 `flex`: How Much May an Element Grow or Shrink?
+
+The shorthand `flex` combines three things:
+
+```css
+.item {
+  flex: 1 1 200px;
+}
+```
+
+This means:
+
+- `1` → allowed to grow
+- `1` → allowed to shrink
+- `200px` → starting or base width
+
+If all items get `flex: 1`, they share space equally.
+
+```css
+.container {
+  display: flex;
+  gap: 1rem;
+}
+
+.item {
+  flex: 1;
+}
+```
+
+Then all children will be equally wide, provided available space allows it.
+
+If one should get twice as much room:
+
+```css
+.item-large {
+  flex: 2;
+}
+
+.item-small {
+  flex: 1;
+}
+```
+
+Then the first gets roughly twice as much flexible space.
+
+<br><br><br>
+
+### 🔁 `flex-wrap`: What Happens if There Isn't Enough Space?
+
+By default, Flexbox tries to keep everything in one row or column. This can get tight on small screens. With `flex-wrap: wrap`, elements are allowed to wrap.
+
+```css
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+```
+
+This is particularly useful for:
+
+- Cards
+- Tag lists
+- Button groups
+- small galleries
+
+This prevents everything from being squeezed.
+
+<br><br><br>
+
+### 🪄 `order`: Change Order
+
+With `order` you can change the visual order of flex items.
+
+```css
+.first {
+  order: 2;
+}
+
+.second {
+  order: 1;
+}
+```
+
+Then `.second` appears before `.first`.
+
+But be careful here: The HTML order remains the same. Screen readers, tab order, and other logical flows often still follow the document structure. So `order` should be used rather sparingly and consciously ([order](https://developer.mozilla.org/en-US/docs/Web/CSS/order)).
+
+<br><br><br>
+
+### 🏗️ A Complete Example: Simple Responsive Bar
+
+```html
+<header class="header">
+  <div class="logo">Logo</div>
+  <nav class="menu">
+    <a href="#">Home</a>
+    <a href="#">Courses</a>
+    <a href="#">Contact</a>
+  </nav>
+</header>
+```
+
+```css
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+  border-bottom: 1px solid #ddd;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+@media (min-width: 48rem) {
+  .header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .menu {
+    flex-direction: row;
+    gap: 1rem;
+  }
+}
+```
+
+What happens here:
+
+- On small screens, logo and menu sit stacked.
+- The links in the menu also sit stacked.
+- On larger screens, header content lies side-by-side.
+- The menu becomes horizontal.
+
+This example beautifully shows how responsive design, box model thinking, and flexbox work together.
+
+<br><br><br>
+
+## 🧠 Why Box Model and Flexbox Go Together
+
+In real layout work, you almost always need both simultaneously.
+
+The Box Model answers questions like:
+
+- Why is this element larger than expected?
+- Where does this spacing come from?
+- Is the padding too large?
+- Does the border add to the width?
+
+Flexbox answers questions like:
+
+- Why aren't these elements side-by-side?
+- How do I get them in the middle?
+- Why doesn't the layout wrap?
+- How do I distribute space meaningfully?
+
+If you understand these two topics well, you can already build many typical web layouts:
+
+- horizontal and vertical navigation
+- card layouts
+- two-column content areas
+- header and footer areas
+- responsive content groups
+- simple dashboards
+
+This is exactly why the Box Model and Flexbox are among the most important core tech fundamentals on the web.
