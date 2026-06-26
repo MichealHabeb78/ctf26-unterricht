@@ -70,5 +70,26 @@ img {
 }
 
 /* Ab hier wird das Layout für größere Bildschirme erweitert */
+@media (min-width: 48rem) {
+  .layout {
+    flex-direction: row;
+  }
 
+  .main {
+    flex: 2;
+  }
+
+  .sidebar {
+    flex: 1;
+  }
+
+  .cards {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .cards .card {
+    flex: 1 1 16rem;
+  }
+}
 /* Zusätzliche Verteilung auf sehr großen Bildschirmen */
