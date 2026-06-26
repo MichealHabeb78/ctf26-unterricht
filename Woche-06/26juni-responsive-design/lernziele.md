@@ -11,3 +11,8 @@ Bis zum Ende der Stunde kann ich ein einfaches CSS-Beispiel so schreiben, dass z
 ## 3. Box-Modell sicher benennen
 
 Bis zum Ende der Lektion kann ich die vier Teile des Box-Modells korrekt benennen und den Unterschied zwischen `padding` und `margin` an einem Beispiel erklären.
+
+# Wichtige Punkte:
+
+- Responsives Design passt eine Website an verschiedene Bildschirmgrößen an.
+- Mobile First bedeutet: zuerst für kleine Bildschirme planen, dann für größere erweitern.

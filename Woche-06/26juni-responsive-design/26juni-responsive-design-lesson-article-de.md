@@ -13,22 +13,27 @@ Layout mit Box-Modell und Flexbox
 - Ausrichtung und Anordnung von Elementen mit Flexbox steuern
 
 <br><br><br>
+
 # 📱 Responsives Webdesign
 
-Responsives Webdesign bedeutet, dass sich eine Website an unterschiedliche Bildschirmgrößen und Geräteeigenschaften anpasst. Dieselbe Seite soll also auf einem kleinen Smartphone, auf einem Tablet, auf einem Laptop und auf einem großen Monitor sinnvoll aussehen und gut benutzbar bleiben. Das Ziel ist nicht einfach nur, dass „alles irgendwie kleiner oder größer wird“, sondern dass Inhalt, Abstände, Navigation und Anordnung so reagieren, dass Menschen die Seite bequem lesen und bedienen können ([Responsive design](https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Responsive_Design)).
+Responsives Webdesign bedeutet, dass sich eine Website an unterschiedliche Bildschirmgrößen und Geräteeigenschaften anpasst.
+
+Dieselbe Seite soll also auf einem kleinen Smartphone, auf einem Tablet, auf einem Laptop und auf einem großen Monitor sinnvoll aussehen und gut benutzbar bleiben.
+
+Das Ziel ist nicht einfach nur, dass „alles irgendwie kleiner oder größer wird“, sondern dass Inhalt, Abstände, Navigation und Anordnung so reagieren, dass Menschen die Seite bequem lesen und bedienen können ([Responsive design](https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Responsive_Design)).
 
 Früher wurden Websites oft für eine feste Breite gebaut, zum Beispiel nur für Desktop-Bildschirme. Das führt heute schnell zu Problemen: Texte werden zu breit, Buttons zu klein, Bilder laufen aus dem Bildschirm heraus oder Menüs sind auf dem Handy kaum nutzbar. Responsives Design löst genau dieses Problem.
 
-Ein ganz wichtiger technischer Grundbaustein ist dabei der sogenannte *Viewport*. Damit der Browser auf Mobilgeräten die Seite korrekt skaliert, gehört in den HTML-`<head>` normalerweise dieses Meta-Tag: ([Using the viewport meta tag](https://developer.mozilla.org/en-US/docs/Web/HTML/Viewport_meta_tag))
+Ein ganz wichtiger technischer Grundbaustein ist dabei der sogenannte _Viewport_. Damit der Browser auf Mobilgeräten die Seite korrekt skaliert, gehört in den HTML-`<head>` normalerweise dieses Meta-Tag: ([Using the viewport meta tag](https://developer.mozilla.org/en-US/docs/Web/HTML/Viewport_meta_tag))
 
 ```html
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 ```
 
 Ohne dieses Tag tut sich der mobile Browser oft so, als wäre die Seite für einen viel breiteren Desktop-Bildschirm gedacht. Dann wirkt alles winzig.
 
-
 <br><br><br>
+
 ## 📖 Bedeutung von responsivem Design verstehen
 
 Im Kern heißt responsiv: **Das Layout ist flexibel statt starr.**
@@ -42,18 +47,22 @@ Eine responsive Website passt typischerweise diese Dinge an:
 - die Navigation
 - die Menge an gleichzeitig sichtbarem Inhalt
 
-Stell dir eine Nachrichtenseite vor. Auf einem großen Bildschirm können vielleicht drei Spalten nebeneinander stehen: links Navigation, in der Mitte Artikel, rechts Zusatzinfos. Auf einem Smartphone wäre das unpraktisch. Dort zeigt man oft alles untereinander: zuerst den wichtigsten Inhalt, dann weitere Bereiche. Genau das ist responsives Denken.
+Stell dir eine Nachrichtenseite vor.
 
-Ein wichtiger Punkt dabei: **Responsiv bedeutet nicht automatisch „identisch auf allen Geräten“**. Es bedeutet eher: *gleichwertig nutzbar auf allen Geräten*. Die Darstellung darf sich ändern, solange die Nutzung sinnvoll bleibt.
+Auf einem großen Bildschirm können vielleicht drei Spalten nebeneinander stehen: links Navigation, in der Mitte Artikel, rechts Zusatzinfos.
+
+Auf einem Smartphone wäre das unpraktisch. Dort zeigt man oft alles untereinander: zuerst den wichtigsten Inhalt, dann weitere Bereiche. Genau das ist responsives Denken.
+
+Ein wichtiger Punkt dabei: **Responsiv bedeutet nicht automatisch „identisch auf allen Geräten“**. Es bedeutet eher: _gleichwertig nutzbar auf allen Geräten_. Die Darstellung darf sich ändern, solange die Nutzung sinnvoll bleibt.
 
 Eine einfache Gegenüberstellung macht den Unterschied klar:
 
-| Ansatz | Verhalten |
-|---|---|
-| Feste Website | Hat oft eine starre Breite, z. B. 1200px |
-| Responsives Design | Reagiert auf verfügbare Breite und passt sich an |
-| Desktop-zentriert | Wird am Handy häufig zu klein oder unübersichtlich |
-| Nutzerzentriert | Ordnet Inhalte passend zur Gerätegröße neu an |
+| Ansatz             | Verhalten                                          |
+| ------------------ | -------------------------------------------------- |
+| Feste Website      | Hat oft eine starre Breite, z. B. 1200px           |
+| Responsives Design | Reagiert auf verfügbare Breite und passt sich an   |
+| Desktop-zentriert  | Wird am Handy häufig zu klein oder unübersichtlich |
+| Nutzerzentriert    | Ordnet Inhalte passend zur Gerätegröße neu an      |
 
 Ein zentrales Prinzip im responsiven Design ist: **Inhalte haben Vorrang vor Dekoration**. Zuerst muss lesbar und bedienbar sein, was wichtig ist. Erst danach kommen feinere visuelle Details.
 
@@ -81,13 +90,20 @@ img {
 
 Im zweiten Fall wird das Bild nie breiter als sein Container. Dadurch läuft es nicht aus dem Bildschirm heraus.
 
-
 <br><br><br>
+
 ## 📲 Grundidee von Mobile First kennenlernen
 
-**Mobile First** bedeutet: Du entwirfst und programmierst zuerst für kleine Bildschirme und erweiterst das Layout danach für größere. Diese Denkweise ist heute sehr verbreitet, weil kleine Displays den strengsten Rahmen setzen. Wenn etwas dort klar und benutzbar ist, lässt es sich für größere Geräte oft gut ausbauen ([Responsive design](https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Responsive_Design)).
+**Mobile First** bedeutet:
+Du entwirfst und programmierst zuerst für kleine Bildschirme und erweiterst das Layout danach für größere.
 
-Das Gegenteil wäre, zuerst eine komplexe Desktop-Version zu bauen und später mühsam zu versuchen, alles auf ein Smartphone „zusammenzustauchen“. Das führt oft zu unübersichtlichem CSS und schlechter Benutzerführung.
+Diese Denkweise ist heute sehr verbreitet, weil kleine Displays den strengsten Rahmen setzen.
+
+Wenn etwas dort klar und benutzbar ist, lässt es sich für größere Geräte oft gut ausbauen ([Responsive design](https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Responsive_Design)).
+
+Das Gegenteil wäre, zuerst eine komplexe Desktop-Version zu bauen und später mühsam zu versuchen, alles auf ein Smartphone „zusammenzustauchen“.
+
+Das führt oft zu unübersichtlichem CSS und schlechter Benutzerführung.
 
 Bei Mobile First fragst du dich zuerst:
 
@@ -114,6 +130,10 @@ Ein typisches Muster sieht so aus:
   .container {
     display: flex;
     gap: 2rem;
+  }
+
+  .wichtig {
+    color: #000000;
   }
 }
 ```
@@ -149,8 +169,8 @@ Wer mobile Geräte nutzt, hat nicht immer die beste Verbindung oder das schnells
 
 Das ist ein häufiges Missverständnis. Mobile First heißt nicht, dass Desktop unwichtig ist. Es heißt nur: Du startest mit der kleinsten sinnvollen Version und baust nach oben aus.
 
-
 <br><br><br>
+
 ## 🧩 Inhalte für unterschiedliche Bildschirmgrößen mit einfachen Mitteln anpassen
 
 Du brauchst für den Einstieg keine komplizierten Frameworks. Viele Anpassungen lassen sich mit wenigen, sehr grundlegenden CSS-Techniken lösen.
@@ -288,16 +308,16 @@ Auf kleinen Geräten stehen beide Bereiche untereinander. Auf größeren Bildsch
 
 Ein wichtiger Gedanke zum Schluss dieses Abschnitts: **Passe nicht an Geräteklassen an, sondern an den Inhalt.** Es ist oft besser, einen Breakpoint dort zu setzen, wo das Layout „bricht“, statt starr nach „Smartphone“, „Tablet“ und „Desktop“ zu denken ([Responsive web design basics](https://web.dev/responsive-web-design-basics/)).
 
-
 <br><br><br>
+
 # 📦 Layout mit Box-Modell und Flexbox
 
 Wenn du Websites gestalten willst, musst du verstehen, wie der Browser Elemente als Kästen behandelt. Fast alles in HTML ist im Layout ein Rechteck. Dieses Grundprinzip nennt man **Box-Modell**. Darauf baut sehr viel CSS-Verständnis auf. Und wenn du mehrere solcher Boxen flexibel nebeneinander oder untereinander anordnen willst, kommt **Flexbox** ins Spiel ([The box model](https://developer.mozilla.org/en-US/docs/Learn/CSS/Building_blocks/The_box_model), [Flexbox](https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Flexbox)).
 
-Das Box-Modell erklärt, *wie groß* ein Element ist und *woraus* diese Größe besteht. Flexbox erklärt, *wie mehrere Elemente zueinander angeordnet werden*.
-
+Das Box-Modell erklärt, _wie groß_ ein Element ist und _woraus_ diese Größe besteht. Flexbox erklärt, _wie mehrere Elemente zueinander angeordnet werden_.
 
 <br><br><br>
+
 ## 🧱 Das Box-Modell mit Margin, Border, Padding und Content verstehen
 
 Jedes Element besteht im CSS-Layout im Wesentlichen aus vier Schichten:
@@ -318,17 +338,17 @@ Margin
 
 Oder in einer Tabelle:
 
-| Bereich | Bedeutung | Typische Frage |
-|---|---|---|
-| Content | Der eigentliche Inhalt | Wie groß ist Text, Bild oder Inhalt? |
-| Padding | Abstand zwischen Inhalt und Rand | Wie viel Luft soll innen sein? |
-| Border | Sichtbarer Rahmen | Soll das Element begrenzt werden? |
-| Margin | Abstand nach außen | Wie weit soll es von anderen Elementen entfernt sein? |
+| Bereich | Bedeutung                        | Typische Frage                                        |
+| ------- | -------------------------------- | ----------------------------------------------------- |
+| Content | Der eigentliche Inhalt           | Wie groß ist Text, Bild oder Inhalt?                  |
+| Padding | Abstand zwischen Inhalt und Rand | Wie viel Luft soll innen sein?                        |
+| Border  | Sichtbarer Rahmen                | Soll das Element begrenzt werden?                     |
+| Margin  | Abstand nach außen               | Wie weit soll es von anderen Elementen entfernt sein? |
 
 Schauen wir uns das einzeln an.
 
-
 <br><br><br>
+
 ### 📄 Content
 
 Der Content-Bereich ist das, was das Element inhaltlich ausmacht: Text, Bild, Formularfeld oder andere eingebettete Inhalte. Wenn du `width` und `height` setzt, beziehen sich diese Werte im Standard-Box-Modell zunächst auf den Content-Bereich ([The box model](https://developer.mozilla.org/en-US/docs/Learn/CSS/Building_blocks/The_box_model)).
@@ -344,8 +364,8 @@ Beispiel:
 
 Das heißt erst einmal: Der eigentliche Inhalt ist 200px breit und 100px hoch. Padding und Border kommen danach noch dazu.
 
-
 <br><br><br>
+
 ### 🧸 Padding
 
 `padding` ist der Innenabstand zwischen Inhalt und Rahmen. Es sorgt dafür, dass Text oder andere Inhalte nicht direkt am Rand kleben.
@@ -370,8 +390,8 @@ button {
 
 Hier sorgt Padding dafür, dass der Button nicht wie eine enge, gequetschte Textzeile aussieht.
 
-
 <br><br><br>
+
 ### 🖼️ Border
 
 `border` ist der Rahmen um Padding und Content.
@@ -398,8 +418,8 @@ Border ist nicht nur Dekoration. Er hilft oft auch beim Debuggen. Wenn du ein La
 
 Das ist kein klassischer Border, aber ein nützlicher Trick beim Untersuchen von Layouts.
 
-
 <br><br><br>
+
 ### ↔️ Margin
 
 `margin` ist der Außenabstand eines Elements. Er bestimmt, wie viel Abstand zu anderen Elementen außen herum bleibt.
@@ -429,8 +449,8 @@ Ein klassisches Beispiel:
 
 Hier hat die Karte innen Luft durch Padding und nach unten Abstand zur nächsten Karte durch Margin.
 
-
 <br><br><br>
+
 ### 🧮 Wie die tatsächliche Größe eines Elements entsteht
 
 Das Standardmodell in CSS ist: Die gesetzte `width` beschreibt nur den Content. Padding und Border werden zusätzlich dazu gerechnet. Das kann überraschend sein ([box-sizing](https://developer.mozilla.org/en-US/docs/Web/CSS/box-sizing)).
@@ -480,8 +500,8 @@ Jetzt bleibt die Gesamtbreite **200px**. Der Content-Bereich wird entsprechend e
 
 Das ist in der Praxis ein riesiger Vorteil, gerade bei responsiven Layouts.
 
-
 <br><br><br>
+
 ## ↔️ Einfache Layouts mit Flexbox aufbauen
 
 **Flexbox** ist ein CSS-Layout-Modell, mit dem du Elemente in einer Dimension sehr gut anordnen kannst: entweder in einer Zeile oder in einer Spalte. Es ist ideal für Navigationen, Kartenreihen, Toolbars, Button-Gruppen, einfache Seitenbereiche und viele responsive Layouts ([Flexbox](https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Flexbox)).
@@ -513,8 +533,8 @@ Sobald `display: flex` gesetzt ist, stehen die Kinder standardmäßig in einer R
 
 Flexbox arbeitet mit zwei Achsen:
 
-- **Hauptachse** (*main axis*)
-- **Querachse** (*cross axis*)
+- **Hauptachse** (_main axis_)
+- **Querachse** (_cross axis_)
 
 Wenn `flex-direction: row` aktiv ist, dann:
 
@@ -615,29 +635,29 @@ Ein einfaches Beispiel für Karten:
 
 Je nach verfügbarer Breite stehen hier ein, zwei oder mehrere Karten nebeneinander. Ohne komplizierte Berechnungen.
 
-
 <br><br><br>
+
 ## 🎯 Ausrichtung und Anordnung von Elementen mit Flexbox steuern
 
 Flexbox wird erst richtig mächtig, wenn du gezielt steuerst, **wo** Elemente sitzen und **wie** sie verteilt werden.
 
 Die wichtigsten Eigenschaften sind diese:
 
-| Eigenschaft | Wirkung |
-|---|---|
-| `flex-direction` | Richtung der Items: Zeile oder Spalte |
-| `justify-content` | Verteilung entlang der Hauptachse |
-| `align-items` | Ausrichtung entlang der Querachse |
-| `align-self` | Einzelne Ausrichtung eines Items |
-| `flex-wrap` | Umbruch in neue Zeilen/Spalten |
-| `gap` | Abstand zwischen Items |
-| `order` | Visuelle Reihenfolge eines Items |
-| `flex` | Wachstums-, Schrumpf- und Basisverhalten |
+| Eigenschaft       | Wirkung                                  |
+| ----------------- | ---------------------------------------- |
+| `flex-direction`  | Richtung der Items: Zeile oder Spalte    |
+| `justify-content` | Verteilung entlang der Hauptachse        |
+| `align-items`     | Ausrichtung entlang der Querachse        |
+| `align-self`      | Einzelne Ausrichtung eines Items         |
+| `flex-wrap`       | Umbruch in neue Zeilen/Spalten           |
+| `gap`             | Abstand zwischen Items                   |
+| `order`           | Visuelle Reihenfolge eines Items         |
+| `flex`            | Wachstums-, Schrumpf- und Basisverhalten |
 
 Schauen wir uns das verständlich an.
 
-
 <br><br><br>
+
 ### 🧭 `flex-direction`: In welche Richtung läuft das Layout?
 
 ```css
@@ -673,8 +693,8 @@ Das ist oft der erste Hebel für responsive Layouts: mobil `column`, später `ro
 }
 ```
 
-
 <br><br><br>
+
 ### ↔️ `justify-content`: Wie werden Elemente entlang der Hauptachse verteilt?
 
 Wenn die Hauptachse horizontal ist, verteilt `justify-content` die Elemente horizontal. Wenn die Hauptachse vertikal ist, dann vertikal.
@@ -708,8 +728,8 @@ nav ul {
 }
 ```
 
-
 <br><br><br>
+
 ### ↕️ `align-items`: Wie werden Elemente auf der Querachse ausgerichtet?
 
 Wenn die Hauptachse horizontal ist, dann ist die Querachse vertikal. `align-items` regelt dann also die vertikale Ausrichtung.
@@ -741,8 +761,8 @@ Beispiel mit Buttons unterschiedlicher Höhe:
 }
 ```
 
-
 <br><br><br>
+
 ### 🧩 `gap`: Saubere Abstände ohne Margin-Gefrickel
 
 Früher wurden Abstände zwischen Flex-Items oft mit komplizierten Margin-Regeln gebaut. Heute ist `gap` die sauberere Lösung.
@@ -758,8 +778,8 @@ Damit bekommen alle direkten Flex-Items gleichmäßige Abstände. Das ist einfac
 
 Gerade beim Lernen ist `gap` Gold wert, weil du Abstände klar dort definierst, wo die Gruppe gesteuert wird: im Container.
 
-
 <br><br><br>
+
 ### 📏 `flex`: Wie stark darf ein Element wachsen oder schrumpfen?
 
 Die Kurzschreibweise `flex` kombiniert drei Dinge:
@@ -805,8 +825,8 @@ Wenn eins doppelt so viel Raum bekommen soll:
 
 Dann erhält das erste ungefähr doppelt so viel flexiblen Platz.
 
-
 <br><br><br>
+
 ### 🔁 `flex-wrap`: Was passiert, wenn der Platz nicht reicht?
 
 Standardmäßig versucht Flexbox, alles in einer Zeile oder Spalte zu halten. Das kann auf kleinen Bildschirmen zu eng werden. Mit `flex-wrap: wrap` dürfen Elemente umbrechen.
@@ -828,8 +848,8 @@ Das ist besonders nützlich für:
 
 So verhinderst du, dass alles gequetscht wird.
 
-
 <br><br><br>
+
 ### 🪄 `order`: Reihenfolge verändern
 
 Mit `order` kannst du die visuelle Reihenfolge von Flex-Items ändern.
@@ -848,8 +868,8 @@ Dann wird `.second` vor `.first` angezeigt.
 
 Aber hier ist Vorsicht wichtig: Die HTML-Reihenfolge bleibt dieselbe. Screenreader, Tab-Reihenfolge und andere logische Abläufe orientieren sich oft weiter an der Dokumentstruktur. Deshalb sollte `order` eher sparsam und bewusst eingesetzt werden ([order](https://developer.mozilla.org/en-US/docs/Web/CSS/order)).
 
-
 <br><br><br>
+
 ### 🏗️ Ein komplettes Beispiel: einfache responsive Leiste
 
 ```html
@@ -901,8 +921,8 @@ Was hier passiert:
 
 Dieses Beispiel zeigt sehr schön, wie responsives Design, Box-Modell-Denken und Flexbox zusammenarbeiten.
 
-
 <br><br><br>
+
 ## 🧠 Warum Box-Modell und Flexbox zusammengehören
 
 Beim echten Layouten brauchst du fast immer beides gleichzeitig.
