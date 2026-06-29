@@ -1,0 +1,64 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+header,
+main,
+footer {
+  border: 2px solid red;
+  height: 50vh;
+}
+
+header {
+  background-color: blueviolet;
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-direction: row;
+}
+
+footer {
+  background-color: black;
+}
+
+.box {
+  height: 80%;
+  width: 20%;
+  background-color: black;
+  color: white;
+  border: 2px solid yellow;
+}
+
+.box2 {
+  height: 60%;
+}
+
+.box3 {
+  height: 40%;
+}
+
+.box4 {
+  height: 20%;
+}
+
+.parent-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.child-circle {
+  background-color: green;
+  color: white;
+  width: 90px;
+  height: 90px;
+  border-radius: 500px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
