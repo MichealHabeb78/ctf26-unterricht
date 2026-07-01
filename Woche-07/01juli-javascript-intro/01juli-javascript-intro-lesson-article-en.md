@@ -5,11 +5,6 @@ JavaScript Overview
 - Importance and typical use cases of JavaScript
 - Role of JavaScript in the browser and on websites
 
-Setting up the Development Environment
-
-- Overview of browsers and dev tools
-- Installing and basic use of a code editor
-
 First JavaScript Program
 
 - Integrating JavaScript into HTML
@@ -17,6 +12,7 @@ First JavaScript Program
 - Outputting basic content to the console
 
 <br><br><br>
+
 # 🟨 JavaScript Overview
 
 JavaScript is a programming language that is best known for making websites **dynamic and interactive**. Whenever you click a button on a website, open a dropdown menu, validate a form, or load content without refreshing the entire page, JavaScript is usually involved. That is exactly why it became so important on the web: it complements HTML and CSS by adding **behavior and logic** ([What is JavaScript?](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/What_is_JavaScript)).
@@ -25,8 +21,8 @@ Here, HTML describes the **content** of a page, CSS the **appearance**, and Java
 
 Today, JavaScript is much more than just “the language for browsers.” You can also use it to write server applications, tools, automations, and build processes. Nevertheless, for beginners, the key thing is: **In the browser, JavaScript controls how a website behaves.**
 
-
 <br><br><br>
+
 ## 🌍 Importance and Typical Use Cases of JavaScript
 
 JavaScript is so important on the web because it fills the gap left by HTML and CSS.
@@ -39,15 +35,15 @@ This sounds simple, but it's at the heart of almost every modern website.
 
 Typical use cases include:
 
-| Use Case | What JavaScript Does There |
-|---|---|
-| Interactive user interfaces | Clicks, menus, tabs, modals, sliders, accordions |
-| Forms | Validate inputs, display hints, prepare data |
-| Dynamic content | Load, change, or hide content |
-| Server communication | Send or receive data via API |
-| Web apps | Complex applications like mail services, dashboards, maps, editors |
-| Games and animations | Movement, logic, responses to input |
-| Using browser APIs | Access to location, clipboard, storage, audio, camera—depending on browser permissions ([Web APIs](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Client-side_APIs/Introduction)) |
+| Use Case                    | What JavaScript Does There                                                                                                                                                                                   |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Interactive user interfaces | Clicks, menus, tabs, modals, sliders, accordions                                                                                                                                                             |
+| Forms                       | Validate inputs, display hints, prepare data                                                                                                                                                                 |
+| Dynamic content             | Load, change, or hide content                                                                                                                                                                                |
+| Server communication        | Send or receive data via API                                                                                                                                                                                 |
+| Web apps                    | Complex applications like mail services, dashboards, maps, editors                                                                                                                                           |
+| Games and animations        | Movement, logic, responses to input                                                                                                                                                                          |
+| Using browser APIs          | Access to location, clipboard, storage, audio, camera—depending on browser permissions ([Web APIs](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Client-side_APIs/Introduction)) |
 
 A particularly important point: JavaScript works **event-driven**. This means it often waits for an event, such as:
 
@@ -80,8 +76,8 @@ This already clearly shows JavaScript's role: it connects user actions with reac
 
 A common beginner’s mistake is confusing JavaScript with Java. The names are similar, but they are **different languages for different purposes** ([JavaScript Guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide)).
 
-
 <br><br><br>
+
 ## 🧩 Role of JavaScript in the Browser and on Websites
 
 In the browser, JavaScript takes on the role of the **active part** of a website. You can imagine it like this:
@@ -132,8 +128,8 @@ This shows well why JavaScript is so central: it’s the layer that connects use
 
 When we say, “JavaScript runs in the browser,” this is usually what’s meant: the browser executes the code, and JavaScript changes the current page or responds to input. That’s why JavaScript on websites is not just “additional code” but often the part that turns a static page into an **application**.
 
-
 <br><br><br>
+
 # 🛠️ Setting up the Development Environment
 
 Before you write JavaScript, you need a simple but clean development environment. The good news: for beginners, this is very straightforward. You basically need just two things:
@@ -145,8 +141,8 @@ That’s all you need to start.
 
 The browser is your **runtime environment** for testing. The code editor is your **tool for writing** code. Together, these two are enough to get started right away.
 
-
 <br><br><br>
+
 ## 🌐 Overview of Browsers and Dev Tools
 
 Every modern browser can run JavaScript. These include:
@@ -160,23 +156,23 @@ All of these browsers have built-in **developer tools**, often called **DevTools
 
 A rough orientation:
 
-| Browser | DevTools Available | Typical Strength |
-|---|---|---|
-| Chrome | Yes | Very widespread, strong debugging tools |
-| Firefox | Yes | Good tools for CSS and web standards |
-| Edge | Yes | Similar to Chrome, as it shares the same engine |
-| Safari | Yes | Important for testing behavior on Apple devices |
+| Browser | DevTools Available | Typical Strength                                |
+| ------- | ------------------ | ----------------------------------------------- |
+| Chrome  | Yes                | Very widespread, strong debugging tools         |
+| Firefox | Yes                | Good tools for CSS and web standards            |
+| Edge    | Yes                | Similar to Chrome, as it shares the same engine |
+| Safari  | Yes                | Important for testing behavior on Apple devices |
 
 For beginners, Chrome or Firefox are often especially convenient because lots of tutorials and documentation use them.
 
 The main areas of DevTools:
 
-| Area | Purpose |
-|---|---|
-| **Elements / Inspector** | View HTML structure and CSS on the current page |
-| **Console** | View JavaScript output and test code directly |
-| **Sources / Debugger** | View files, set breakpoints, step through code |
-| **Network** | Observe file loading and server requests |
+| Area                      | Purpose                                             |
+| ------------------------- | --------------------------------------------------- |
+| **Elements / Inspector**  | View HTML structure and CSS on the current page     |
+| **Console**               | View JavaScript output and test code directly       |
+| **Sources / Debugger**    | View files, set breakpoints, step through code      |
+| **Network**               | Observe file loading and server requests            |
 | **Application / Storage** | Check local storage, cookies, and other stored data |
 
 Especially important for getting started is the **console**. Here you can:
@@ -210,8 +206,8 @@ A big advantage of DevTools is that you’re not “programming blind.” You ca
 
 This makes a huge difference, especially when learning, because you can step by step see what’s happening.
 
-
 <br><br><br>
+
 ## 💻 Installing and Using a Code Editor
 
 A code editor is a program where you write your source code. You could use a simple text editor, but a real code editor is far more practical since it highlights syntax, shows files clearly, numbers lines, and often assists while typing.
@@ -220,12 +216,12 @@ A very popular editor is **Visual Studio Code**. It's free, widely used, and ver
 
 Other well-known editors include:
 
-| Editor | Special Feature |
-|---|---|
+| Editor             | Special Feature                                   |
+| ------------------ | ------------------------------------------------- |
 | Visual Studio Code | Very popular, many extensions, good for beginners |
-| Sublime Text | Fast and lightweight |
-| WebStorm | Very powerful, but paid |
-| Notepad++ | Simple, especially popular on Windows |
+| Sublime Text       | Fast and lightweight                              |
+| WebStorm           | Very powerful, but paid                           |
+| Notepad++          | Simple, especially popular on Windows             |
 
 For beginners, Visual Studio Code is often the best choice because:
 
@@ -263,14 +259,14 @@ This separation is important for clean work: HTML in one file, JavaScript in ano
 
 The main things at first are very manageable:
 
-| Function | Meaning |
-|---|---|
-| Create file | Add new HTML or JS file |
-| Save file | Save changes |
-| Open folder | Manage several related files as a project |
+| Function            | Meaning                                    |
+| ------------------- | ------------------------------------------ |
+| Create file         | Add new HTML or JS file                    |
+| Save file           | Save changes                               |
+| Open folder         | Manage several related files as a project  |
 | Syntax highlighting | Code is displayed in color for readability |
-| Tabs | Switch between several open files |
-| File view | See project structure in the sidebar |
+| Tabs                | Switch between several open files          |
+| File view           | See project structure in the sidebar       |
 
 A typical workflow:
 
@@ -286,8 +282,8 @@ This already gives you a complete mini-development environment.
 
 For now, you don't need any complex extensions, terminal knowledge, or build systems. That comes later. At first, it's much more important to truly understand **how the HTML file, JavaScript file, and browser work together**.
 
-
 <br><br><br>
+
 # 🚀 First JavaScript Program
 
 Now comes the practical part: How do you include JavaScript in a web page, how do you run it, and how do you see if it works?
@@ -301,8 +297,8 @@ The first goal isn’t to write “big programs” immediately. The first goal i
 
 If you understand these basics clearly, almost everything will be easier later.
 
-
 <br><br><br>
+
 ## 🔌 Integrating JavaScript into HTML
 
 JavaScript is included in HTML via the `<script>` element. There are several ways to do this. The `<script>` element is the official HTML mechanism to embed scripts in a document or to include external script files ([The Script element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script)).
@@ -312,17 +308,17 @@ JavaScript is included in HTML via the `<script>` element. There are several way
 ```html
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>My First JavaScript</title>
-</head>
-<body>
-  <h1>Hello World</h1>
+  <head>
+    <meta charset="UTF-8" />
+    <title>My First JavaScript</title>
+  </head>
+  <body>
+    <h1>Hello World</h1>
 
-  <script>
-    console.log("Hello from JavaScript");
-  </script>
-</body>
+    <script>
+      console.log("Hello from JavaScript");
+    </script>
+  </body>
 </html>
 ```
 
@@ -335,15 +331,15 @@ This is the usual and cleaner approach:
 ```html
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>My First JavaScript</title>
-</head>
-<body>
-  <h1>Hello World</h1>
+  <head>
+    <meta charset="UTF-8" />
+    <title>My First JavaScript</title>
+  </head>
+  <body>
+    <h1>Hello World</h1>
 
-  <script src="script.js"></script>
-</body>
+    <script src="script.js"></script>
+  </body>
 </html>
 ```
 
@@ -377,7 +373,7 @@ A modern and very good approach is this pattern:
 
 ```html
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8" />
   <title>My First JavaScript</title>
   <script src="script.js" defer></script>
 </head>
@@ -402,8 +398,8 @@ Some typical mistakes when integrating scripts:
 
 That’s why the browser console is so important: errors are usually shown there immediately.
 
-
 <br><br><br>
+
 ## ▶️ Running and Testing Your First Simple Scripts
 
 To run your first JavaScript program, you only need an HTML file and possibly an external JS file.
@@ -415,15 +411,15 @@ To run your first JavaScript program, you only need an HTML file and possibly an
 ```html
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>First Script</title>
-</head>
-<body>
-  <h1>My First JavaScript Program</h1>
+  <head>
+    <meta charset="UTF-8" />
+    <title>First Script</title>
+  </head>
+  <body>
+    <h1>My First JavaScript Program</h1>
 
-  <script src="script.js"></script>
-</body>
+    <script src="script.js"></script>
+  </body>
 </html>
 ```
 
@@ -456,17 +452,17 @@ You can also have JavaScript change something in the document directly:
 ```html
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>First Script</title>
-</head>
-<body>
-  <h1 id="headline">Hello</h1>
+  <head>
+    <meta charset="UTF-8" />
+    <title>First Script</title>
+  </head>
+  <body>
+    <h1 id="headline">Hello</h1>
 
-  <script>
-    document.getElementById("headline").textContent = "Hello with JavaScript";
-  </script>
-</body>
+    <script>
+      document.getElementById("headline").textContent = "Hello with JavaScript";
+    </script>
+  </body>
 </html>
 ```
 
@@ -494,8 +490,8 @@ If you run your script and see no output, check first:
 
 Especially at the beginning, small typos are common. What matters is learning to find them systematically.
 
-
 <br><br><br>
+
 ## 🖥️ Outputting Simple Content in the Console
 
 The console is one of the most important tools when learning JavaScript. It’s like your direct window into your program’s execution. With it, you can check if a script is running, what value a variable has, or whether a particular part of your code is reached.
@@ -560,7 +556,7 @@ When you later work with tables or objects, this can also be useful:
 ```js
 console.table([
   { name: "Anna", age: 22 },
-  { name: "Ben", age: 28 }
+  { name: "Ben", age: 28 },
 ]);
 ```
 
@@ -592,7 +588,7 @@ You see step by step how the program state changes. That's what makes the consol
 You don't always have to write a file to try out JavaScript. In DevTools, you can directly enter commands in the console:
 
 ```js
-2 + 2
+2 + 2;
 ```
 
 The browser outputs the result.
@@ -600,7 +596,7 @@ The browser outputs the result.
 Or:
 
 ```js
-document.title
+document.title;
 ```
 
 Then you'll see the title of the current page. This way, you can quickly try small things and understand how JavaScript is connected to the page.
