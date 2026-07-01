@@ -1,0 +1,28 @@
+body {
+  margin: 0;
+  padding: 2rem;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  background: #f8fafc;
+  color: #1f2937;
+}
+
+main {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 2rem;
+  background: #ffffff;
+  border: 1px solid #d8e0ea;
+  border-radius: 1rem;
+}
+
+#ausgabe {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  background: #f1f5f9;
+  border-radius: 0.75rem;
+}
+
+.hinweis {
+  color: #475569;
+}
